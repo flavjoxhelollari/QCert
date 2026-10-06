@@ -8,6 +8,9 @@ Steps (all state lives in <root>/hardware/<tag>/final_validation/):
               is sent; with --submit --dry-run IBM Runtime performs a server-side dry run.  An
               existing final_job_id.txt is reused and never resubmitted.
     analyze   fetch the job and apply the decision rules of qtcert.final_validation.
+    replay    PRE + ATTACK of the same frozen plan in a later calibration window (2 PUBs, ~30 QPU-s at
+              8192 shots): multi-day drift of the margins and re-confirmation of the counterexamples.
+              Run once to submit (--submit), again to analyze.
     highshot  optional follow-up: clean + attack bindings of one frozen point at many shots
               (post hoc; report it separately from the pre-registered batch).
 
@@ -59,6 +62,69 @@ def _K_general(suite, task, seed):
     return constants(model).K_in("general")
 
 
+def _replay(a, suite, plan, out, q):
+    d = out / f"replay_{a.label}"
+    service = _service(a.instance)
+    job_path = d / "job_id.txt"
+    if not job_path.exists():
+        n_exec = 2 * len(plan) * a.shots
+        est = 2 + 0.00026 * n_exec   # fitted to the archived jobs: 147k exec -> 41 s, 197k -> 54 s
+        print(f"2 PUBs x {len(plan)} bindings x {a.shots} shots = {n_exec} executions (~{est:.0f} QPU-s)")
+        if est > a.max_qpu_seconds:
+            raise SystemExit(f"estimate {est:.0f} s exceeds --max-qpu-seconds {a.max_qpu_seconds}; lower --shots")
+        isa, params = _isa(service, out.parent, a.isa_from)
+        clean, attack = fv.replay_bindings(suite, plan, params)
+        from qtcert.hardware import HardwareRun
+        sampler = HardwareRun(suite, a.backend, tag=a.tag, instance=a.instance)._sampler()
+        res, _ = fv.submit_once(sampler, fv.build_pubs(isa, params, clean, attack), a.shots, job_path,
+                                submit=a.submit, dry_run=a.dry_run)
+        if res is None:
+            raise SystemExit("not submitted (pass --submit)")
+        if a.dry_run:
+            print(json.dumps(res.metrics(), indent=2, default=str))
+            return
+        print(f"submitted {res}; re-run this command when the job is done to analyze")
+        return
+    job = service.job(job_path.read_text().strip())
+    if "DONE" not in str(job.status()).upper():
+        raise SystemExit(f"job {job.job_id()} status: {job.status()}")
+    result, n = job.result(), len(plan)
+    shots = int(result[0].data.meas.num_shots)
+    z_pre, z_atk = (fv.pub_to_z(result[k], n, q) for k in range(2))
+    res = fv.analyze_batch(plan, z_pre, z_atk, z_pre, heads=_heads(suite, plan), shots=shots)
+    res = res[[c for c in res.columns if "post" not in c]]
+    s = fv.confirmation_pad(q, shots, fv.DELTA_CONFIRM)
+    res["rdev_lower_general"] = [fv.sandwich(r.task, r.seed, r.point, np.array([r.m_pre]), np.array([r.c_yj]), s,
+                                             _K_general(suite, r.task, int(r.seed)), r.attack_radius).lower_general
+                                 for r in res.itertuples()]
+    res.to_csv(d / "replay_results.csv", index=False)
+    orig = pd.read_csv(out / "final_validation_results.csv").merge(
+        pd.read_csv(out / "final_clean_margin_confirmation.csv")[["task", "seed", "point", "m_pre"]],
+        on=["task", "seed", "point"])
+    shots_orig = int(round(2 * np.log(4 * q / fv.DELTA_CONFIRM) * q / orig["s_confirm"].iloc[0] ** 2))
+    cmp_ = fv.compare_replay(orig, res, q, shots_orig, shots)
+    cmp_.to_csv(d / "replay_vs_original.csv", index=False)
+    gen = Path(__file__).resolve().parents[1] / "paper" / "generated"
+    gen.mkdir(parents=True, exist_ok=True)
+    macros = dict(ReplayLabel=a.label, ReplayShots=f"{shots:,}".replace(",", "{,}"), ReplayPoints=n,
+                  ReplayCleanConfirmed=int(res.pre_expected_label_confirmed.sum()),
+                  ReplayFlipsConfirmed=int(res.confirmed_expected_label_flip.sum()),
+                  ReplayFlipsOrig=int(orig.confirmed_expected_label_flip.sum()),
+                  ReplayExceed=int(cmp_.m_pre_exceeds.sum() + cmp_.attack_margin_exceeds.sum()),
+                  ReplayTests=2 * len(cmp_),
+                  ReplayMaxShiftRatio=f"{max((cmp_.m_pre_shift.abs() / cmp_.m_pre_band).max(), (cmp_.attack_margin_shift.abs() / cmp_.attack_margin_band).max()):.2f}")
+    (gen / "replay_macros.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in macros.items()))
+    print(res[["task", "seed", "point", "pre_expected_label_confirmed", "confirmed_expected_label_flip",
+               "rdev_lower_general"]].to_string(index=False))
+    print(cmp_[["task", "seed", "point", "m_pre_shift", "m_pre_band", "attack_margin_shift",
+                "attack_margin_band"]].round(4).to_string(index=False))
+    print(f"clean labels confirmed {int(res.pre_expected_label_confirmed.sum())}/{n}; "
+          f"counterexamples re-confirmed {int(res.confirmed_expected_label_flip.sum())}/"
+          f"{int(orig.confirmed_expected_label_flip.sum())} originally confirmed; "
+          f"margin shifts beyond the simultaneous no-drift band: "
+          f"{int(cmp_.m_pre_exceeds.sum() + cmp_.attack_margin_exceeds.sum())}/{2 * len(cmp_)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", required=True)
@@ -73,6 +139,13 @@ def main():
     p.add_argument("--submit", action="store_true")
     p.add_argument("--dry-run", action="store_true", help="server-side dry run (zero QPU execution)")
     sub.add_parser("analyze")
+    p = sub.add_parser("replay")
+    p.add_argument("--label", required=True, help="name of the replay window, e.g. 20261006")
+    p.add_argument("--shots", type=int, default=fv.SHOTS_FINAL)
+    p.add_argument("--max-qpu-seconds", type=float, default=50.0,
+                   help="refuse to submit if the rough QPU estimate exceeds this")
+    p.add_argument("--submit", action="store_true")
+    p.add_argument("--dry-run", action="store_true", help="server-side dry run (zero QPU execution)")
     p = sub.add_parser("highshot")
     p.add_argument("--task", default="fashion_sn_ab")
     p.add_argument("--seed", type=int, default=2)
@@ -100,6 +173,9 @@ def main():
     plan = pd.read_csv(out / "final_batch_plan.csv")
     if fv.sha256_file(out / "final_batch_plan.csv") != (out / "final_batch_plan.sha256").read_text().strip():
         raise SystemExit("final_batch_plan.csv does not match its frozen SHA-256 digest")
+
+    if a.cmd == "replay":
+        return _replay(a, suite, plan, out, q)
     B = np.load(out / "final_batch_bindings.npz")
 
     if a.cmd == "submit":
