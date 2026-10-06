@@ -1,0 +1,9 @@
+backend,kind,task,acc_online,acr_sim,acr_audit,acr_online_prod,acr_online_general,retention_general,stress_queries,stress_violations
+ibm_marrakesh,hardware (2026-09-29),mnist_3v8,0.9833,0.11394,0.04681,0.07036,0.03518,0.3088,50,0
+ibm_marrakesh,hardware (2026-09-29),fashion_sn_ab,0.8833,0.17367,0.10327,0.12583,0.06291,0.3623,54,0
+ibm_marrakesh,noise-model simulation,mnist_3v8,0.9833,0.11394,0.06457,0.08200,0.04100,0.3598,53,0
+ibm_marrakesh,noise-model simulation,fashion_sn_ab,0.8833,0.17367,0.12584,0.13987,0.06993,0.4027,54,0
+ibm_fez,noise-model simulation,mnist_3v8,1.0000,0.11394,0.05247,0.07460,0.03730,0.3274,52,0
+ibm_fez,noise-model simulation,fashion_sn_ab,0.9000,0.17367,0.11258,0.13047,0.06524,0.3756,54,0
+ibm_torino,noise-model simulation,mnist_3v8,0.9833,0.11394,0.04601,0.06797,0.03398,0.2983,47,0
+ibm_torino,noise-model simulation,fashion_sn_ab,0.8833,0.17367,0.10082,0.12156,0.06078,0.3500,54,0

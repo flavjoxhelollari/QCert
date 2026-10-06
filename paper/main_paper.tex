@@ -823,10 +823,36 @@ Figure~\ref{fig:replay} shows the margin changes.
 
 One outcome differs in its statistical status. The MNIST counterexample was originally confirmed with a small margin to spare (upper confidence bound $-0.049$). In the replay its margin moved by $+0.107$, far inside the no-drift band, yet enough that the upper bound at 8{,}192 shots is $+0.058$, so the flip is sampled but not confirmed. We therefore treat the original-window confirmations as statements about that window and note that boundary-adjacent confirmations at this shot budget are fragile to sampling variation. As before, the replay is a diagnostic for the tested points and windows, not a uniform drift constant for Corollary~\ref{cor:temporal-drift}.
 
+\subsection{Other IBM processors in noise-model simulation}
+\label{sec:sim-backends}
+Without further QPU time, we test whether the hardware conclusions depend on the particular processor by repeating the complete Stage~1/2 protocol, on the same six frozen models, against the noise models of three IBM Heron processors (Marrakesh, Fez, Torino) distributed with \texttt{qiskit-ibm-runtime}. Each model combines the processor's stored calibration data with Aer simulation; circuits are transpiled to the respective coupling map and the certificates are computed from the simulated finite-shot measurements exactly as on hardware. These results are simulations, not hardware measurements. Table~\ref{tab:sim-backends} shows that the conclusions carry over: on every simulated processor, online general-$K$ ACR retains about 30--40\% of the simulator ACR, and none of 314 in-radius stress queries changes label. The real Marrakesh run retains slightly less than its own noise model (online ACR $0.0352$ versus $0.0410$ on MNIST and $0.0629$ versus $0.0699$ on Fashion-MNIST), consistent with hardware error not captured by the calibration-derived model; the online certificate absorbs this because it uses the measured device outputs rather than the model.
+
+\begin{table}[!t]
+\centering
+\caption{Stage~1/2 protocol on real IBM Marrakesh and on noise-model simulations of three IBM processors (same six models; 60 clean points per task). ACR is correctness-inclusive; violations count in-radius online stress queries that changed label.}
+\label{tab:sim-backends}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccc}
+\toprule
+Processor & Task & ACR$_{\mathrm{sim}}$ & ACR$_{\mathrm{online}}^{\mathrm{gen}}$ & Retention & Violations \\
+\midrule
+Marrakesh (hardware) & MNIST & .1139 & .0352 & 30.9\% & 0/50 \\
+                     & Fashion & .1737 & .0629 & 36.2\% & 0/54 \\
+Marrakesh (sim.) & MNIST & .1139 & .0410 & 36.0\% & 0/53 \\
+                 & Fashion & .1737 & .0699 & 40.3\% & 0/54 \\
+Fez (sim.) & MNIST & .1139 & .0373 & 32.7\% & 0/52 \\
+           & Fashion & .1737 & .0652 & 37.6\% & 0/54 \\
+Torino (sim.) & MNIST & .1139 & .0340 & 29.8\% & 0/47 \\
+              & Fashion & .1737 & .0608 & 35.0\% & 0/54 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Limitations and Scope}
 The results are deliberately scoped. First, an anchor audit is not a hardware-ball certificate unless a valid regional $\Ldelta$ is available. The channel-agnostic safe-transfer bound is formal under the stated simulator/deployed sensitivity class, while structured transfer and model-direct modes are formal only for their declared affine model. Second, the online certificate assumes Eq.~\eqref{eq:Kdev} and short-horizon stationarity. The state-independent general-$K$ hardware result avoids a product-state assumption but still relies on the audited fixed-axis/input-independent-post-channel factorization; input-dependent control errors outside that factorization require a separately justified $\Kdev$. The tighter product-$K$ companion additionally assumes that pre-rotation correlations/crosstalk are negligible.
 
-Third, the PRE/POST replay and the one-week replay cover six frozen points in two calibration windows on one backend. Their unchanged expected labels and sampling-level margin changes support the tested windows but do not establish global stationarity, nor do they justify using the observed maximum deviation as a uniform temporal-drift constant. Corollary~\ref{cor:temporal-drift} shows how a separately justified drift envelope $\tau$ would be charged explicitly, with exact stationarity recovered at $\tau=0$. Fourth, the main analysis is expressed in the eight-dimensional PCA representation. Because the actual preprocessing uses unwhitened orthogonal PCA, Remark~\ref{rem:pixel} pulls each reported $\ell_2$ radius back to an equal-radius guarantee for the normalized pre-PCA pixel vector; this remains an $\ell_2$ statement and is not a perceptual, semantic, or $\ell_\infty$ guarantee. Fifth, the main real-hardware study uses one backend, two tasks, and three model seeds; Section~\ref{sec:campaign} adds a second calibration window for the validation points, but other processors, tasks, and seeds remain untested on hardware, and the attack and replay queries are structured measurements within these models rather than independent model replications.
+Third, the PRE/POST replay and the one-week replay cover six frozen points in two calibration windows on one backend. Their unchanged expected labels and sampling-level margin changes support the tested windows but do not establish global stationarity, nor do they justify using the observed maximum deviation as a uniform temporal-drift constant. Corollary~\ref{cor:temporal-drift} shows how a separately justified drift envelope $\tau$ would be charged explicitly, with exact stationarity recovered at $\tau=0$. Fourth, the main analysis is expressed in the eight-dimensional PCA representation. Because the actual preprocessing uses unwhitened orthogonal PCA, Remark~\ref{rem:pixel} pulls each reported $\ell_2$ radius back to an equal-radius guarantee for the normalized pre-PCA pixel vector; this remains an $\ell_2$ statement and is not a perceptual, semantic, or $\ell_\infty$ guarantee. Fifth, the main real-hardware study uses one backend, two tasks, and three model seeds; Section~\ref{sec:campaign} adds a second calibration window for the validation points and Section~\ref{sec:sim-backends} repeats the protocol on noise models of two further processors, but other processors, tasks, and seeds remain untested on hardware, and the attack and replay queries are structured measurements within these models rather than independent model replications.
 
 Sixth, empirical attacks provide upper bounds only when a counterexample is found and statistically confirmed. The reported sandwiches therefore characterize two confirmed points from a deliberately boundary-seeking candidate set, not the typical tightness of the certificate over the test distribution. Conversely, failure to find an attack within the architecture-sweep search cap is not a robustness proof. Finally, the study establishes no quantum advantage, task-performance superiority, or backend-universal robustness claim.
 
