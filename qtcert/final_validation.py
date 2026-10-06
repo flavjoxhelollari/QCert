@@ -316,3 +316,39 @@ def pub_to_z(pub_result, nrows: int, q: int) -> np.ndarray:
     from .qiskit_bridge import counts_to_z
     bit = pub_result.data.meas
     return np.array([counts_to_z(bit.get_counts(loc=i), q) for i in range(nrows)])
+
+
+# ---------------------------------------------------------------- later-window replay
+def replay_bindings(suite, plan: pd.DataFrame, params):
+    """Clean/attack parameter bindings rebuilt from the frozen plan's stored inputs (no PGD rerun)."""
+    import torch
+    clean, attack = [], []
+    for r in plan.itertuples(index=False):
+        model, _ = suite.model(r.task, int(r.seed))
+        X = np.array([json.loads(r.x_clean), json.loads(r.x_attack)], dtype=np.float64)
+        with torch.no_grad():
+            ang = model.encoder_angles(torch.tensor(X, dtype=torch.float64)).numpy()
+        clean.append(_param_vector(model, params, ang[0]))
+        attack.append(_param_vector(model, params, ang[1]))
+    return np.stack(clean), np.stack(attack)
+
+
+def compare_replay(orig: pd.DataFrame, new: pd.DataFrame, q: int, shots_orig: int, shots_new: int,
+                   delta: float = DELTA_CONFIRM) -> pd.DataFrame:
+    """Test whether expected-device margins moved between the original window and a replay.
+
+    ``orig`` and ``new`` hold, per (task, seed, point), the clean margin ``m_pre``, the attack margin
+    ``attack_margin`` and ``c_yj``.  Without drift, each window's feature vector is within its
+    confirmation pad of the same mean, so |m_new - m_orig| <= c (s_orig + s_new).  The pads are
+    Bonferroni-corrected over all 2 x points comparisons, so ``exceeds`` is a simultaneous test.
+    """
+    keys = ["task", "seed", "point"]
+    M = orig[keys + ["m_pre", "attack_margin"]].merge(
+        new[keys + ["m_pre", "attack_margin", "c_yj"]], on=keys, suffixes=("_orig", "_new"))
+    n_tests = 2 * len(M)
+    band = confirmation_pad(q, shots_orig, delta / n_tests) + confirmation_pad(q, shots_new, delta / n_tests)
+    for k in ("m_pre", "attack_margin"):
+        M[f"{k}_shift"] = M[f"{k}_new"] - M[f"{k}_orig"]
+        M[f"{k}_band"] = M["c_yj"] * band
+        M[f"{k}_exceeds"] = M[f"{k}_shift"].abs() > M[f"{k}_band"]
+    return M

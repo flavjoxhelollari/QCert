@@ -92,6 +92,10 @@ python scripts/run_final_validation.py --root results/run --tag <tag> plan      
 python scripts/run_final_validation.py --root results/run --tag <tag> submit --submit --dry-run
 python scripts/run_final_validation.py --root results/run --tag <tag> submit --submit
 python scripts/run_final_validation.py --root results/run --tag <tag> analyze
+
+# Later-window replay of the frozen plan (PRE + ATTACK, ~30 QPU-s; refuses above --max-qpu-seconds)
+python scripts/run_final_validation.py --root results/run --tag <tag> replay --label <date> --submit
+python scripts/run_final_validation.py --root results/run --tag <tag> replay --label <date>   # analyze
 ```
 
 `--local-fake` (Stage 1/2) runs the full protocol against the `qiskit-ibm-runtime` fake backend

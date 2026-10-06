@@ -111,3 +111,19 @@ def test_sandwich_product_constant_halves_gap():
     assert sw.lower_product == pytest.approx(2 * sw.lower_general)
     assert sw.gap_product == pytest.approx(sw.gap_general / 2)
     assert math.isfinite(sw.gap_general)
+
+
+def test_replay_comparison_identity_and_shot_recovery():
+    import numpy as np
+    import pandas as pd
+    from qtcert import final_validation as fv
+    d = "results/ibm_marrakesh_20260929/final_validation/"
+    orig = pd.read_csv(d + "final_validation_results.csv").merge(
+        pd.read_csv(d + "final_clean_margin_confirmation.csv")[["task", "seed", "point", "m_pre"]],
+        on=["task", "seed", "point"])
+    s = orig["s_confirm"].iloc[0]
+    assert int(round(2 * np.log(4 * 4 / fv.DELTA_CONFIRM) * 4 / s ** 2)) == 8192
+    M = fv.compare_replay(orig, orig, 4, 8192, 8192)
+    assert len(M) == 6 and not M["m_pre_exceeds"].any() and not M["attack_margin_exceeds"].any()
+    shifted = orig.assign(m_pre=orig["m_pre"] + 5 * orig["c_yj"])
+    assert fv.compare_replay(orig, shifted, 4, 8192, 8192)["m_pre_exceeds"].all()
