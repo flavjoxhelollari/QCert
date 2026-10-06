@@ -46,12 +46,18 @@ from qtcert.experiments import Suite
 REPO = Path(__file__).resolve().parents[1]
 
 
+def fake_name(backend: str) -> str:
+    """ibm_fez -> FakeFez (qiskit-ibm-runtime fake backend: stored calibration + Aer noise model)."""
+    return backend if backend.startswith("Fake") else "Fake" + backend.removeprefix("ibm_").title()
+
+
 def _hw(a, suite):
     from qtcert.hardware import HardwareRun
     arm = campaign.ARMS[a.arm]
     arm = campaign.Arm(arm.name, tuple(a.tasks or arm.tasks), tuple(a.seeds or arm.seeds), arm.note)
     campaign.configure(suite.cfg, arm, a.shots)
-    return HardwareRun(suite, a.backend, tag=a.tag, local_fake=a.local_fake, instance=a.instance)
+    backend = fake_name(a.backend) if a.local_fake else a.backend
+    return HardwareRun(suite, backend, tag=a.tag, local_fake=a.local_fake, instance=a.instance)
 
 
 def _report(a, suite):
