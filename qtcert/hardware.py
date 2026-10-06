@@ -410,7 +410,7 @@ class HardwareRun:
             tv = VS[VS.task == task] if len(VS) else pd.DataFrame()
             vm, vl, vh, mlabs = [], [], [], []
             for m in modes:
-                a = tv[tv.mode == m].violation_rate.to_numpy() if len(tv) else np.array([])
+                a = tv[tv["mode"] == m].violation_rate.to_numpy() if len(tv) else np.array([])
                 if len(a):
                     x, lo, hi, _ = mean_ci(a)
                     vm.append(x); vl.append(x-lo); vh.append(hi-x); mlabs.append(m)

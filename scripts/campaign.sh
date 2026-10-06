@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT=${ROOT:-results/run}
 BACKEND2=${BACKEND2:-ibm_fez}          # second processor (check `run_hardware.py backends` for queue)
 SUBMIT=${SUBMIT:---submit}             # SUBMIT= for a dry run
-C="python scripts/run_campaign.py --root $ROOT"
+C="python -u scripts/run_campaign.py --root $ROOT"
 
 arm() {  # arm <arm> <backend> <tag> [extra args]
   local a=$1 b=$2 t=$3; shift 3
@@ -34,8 +34,17 @@ case "${1:-}" in
   scale-finish)         finish scale ibm_marrakesh marrakesh_scale ${SCALE_SEEDS:+--seeds $SCALE_SEEDS} ;;
   drift)                arm drift ibm_marrakesh marrakesh_drift_w${W:?set W=1,2,3 (>=24h apart)} ;;
   drift-finish)         finish drift ibm_marrakesh marrakesh_drift_w${W:?set W} ;;
+  # Noise-model simulation of other processors (no account, no QPU). Labelled as simulation in the paper.
+  fake)
+    python scripts/run_hardware.py --root "$ROOT" --tag ibm_marrakesh_20260929 analyze >/dev/null
+    for B in ${FAKE_BACKENDS:-ibm_marrakesh ibm_fez ibm_torino}; do
+      F="$C --arm cross_backend --backend $B --tag sim_${B} --local-fake"
+      $F plan && $F submit --stage 1 --submit && $F prepare-stage2 && $F submit --stage 2 --submit && $F analyze
+    done
+    $C report --runs ibm_marrakesh:ibm_marrakesh_20260929 \
+      $(for B in ${FAKE_BACKENDS:-ibm_marrakesh ibm_fez ibm_torino}; do echo "sim_${B}:sim_${B}"; done) ;;
   report)
     $C report --runs ibm_marrakesh:ibm_marrakesh_20260929 "$BACKEND2":xb_${BACKEND2} ibm_marrakesh:marrakesh_scale \
               --drift marrakesh_drift_w1 marrakesh_drift_w2 marrakesh_drift_w3 ;;
-  *) echo "steps: budget | cross_backend[-finish] | scale[-finish] | W=k drift[-finish] | report"; exit 1 ;;
+  *) echo "steps: budget | fake | cross_backend[-finish] | scale[-finish] | W=k drift[-finish] | report"; exit 1 ;;
 esac

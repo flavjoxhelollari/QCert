@@ -92,7 +92,7 @@ def _replay(a, suite, plan, out, q):
     shots = int(result[0].data.meas.num_shots)
     z_pre, z_atk = (fv.pub_to_z(result[k], n, q) for k in range(2))
     res = fv.analyze_batch(plan, z_pre, z_atk, z_pre, heads=_heads(suite, plan), shots=shots)
-    res = res[[c for c in res.columns if "post" not in c]]
+    res = res[[c for c in res.columns if "post" not in c and c not in ("max_coordinate_diff", "max_combined_coordinate_se")]]
     s = fv.confirmation_pad(q, shots, fv.DELTA_CONFIRM)
     res["rdev_lower_general"] = [fv.sandwich(r.task, r.seed, r.point, np.array([r.m_pre]), np.array([r.c_yj]), s,
                                              _K_general(suite, r.task, int(r.seed)), r.attack_radius).lower_general

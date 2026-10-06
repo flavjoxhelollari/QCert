@@ -77,3 +77,9 @@ Per point, the two `certify.py` versions give identical radii for `sim`, `audit`
 * Its shot-count markdown is stale (8192 shots were used).
 * Its last cell references an undefined `SHOTS_ATTACK`.
 * It contains a leftover ChatGPT remark in a markdown cell.
+
+## Fixes to copied files
+
+* `qtcert/hardware.py` line 413: `tv.mode == m` resolved to the pandas `DataFrame.mode` method,
+  so `HardwareRun.analyze()` always raised `KeyError: False` while drawing the per-task hardware
+  figures. Changed to `tv["mode"] == m`. The CSV outputs written before that point are unaffected.
