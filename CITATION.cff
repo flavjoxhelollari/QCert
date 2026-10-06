@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Transfer-Aware Certified Robustness for Hybrid Quantum-Classical Machine Learning"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Xhelollari
+    given-names: Flavjo
+  - family-names: Li
+    given-names: Tao
+  - family-names: Chen
+    given-names: Juntao
+repository-code: "https://github.com/flavjoxhelollari/QCert"
