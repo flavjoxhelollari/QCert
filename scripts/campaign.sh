@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT=${ROOT:-results/run}
 BACKEND2=${BACKEND2:-ibm_fez}          # second processor (check `run_hardware.py backends` for queue)
 SUBMIT=${SUBMIT:---submit}             # SUBMIT= for a dry run
-C="python scripts/run_campaign.py --root $ROOT"
+C="python -u scripts/run_campaign.py --root $ROOT"
 
 arm() {  # arm <arm> <backend> <tag> [extra args]
   local a=$1 b=$2 t=$3; shift 3
