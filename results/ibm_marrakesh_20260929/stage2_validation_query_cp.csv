@@ -1,0 +1,4 @@
+task,mode,n_queries,violations,query_rate,cp_lo,cp_hi,note
+fashion_sn_ab,ball_noise,1,0,0.0,0.0,0.975,descriptive query-event interval; seed is the inferential unit
+fashion_sn_ab,online,54,0,0.0,0.0,0.06603151424442182,descriptive query-event interval; seed is the inferential unit
+mnist_3v8,online,50,0,0.0,0.0,0.07112173646419764,descriptive query-event interval; seed is the inferential unit

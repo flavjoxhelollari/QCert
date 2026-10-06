@@ -1,0 +1,8 @@
+task,mode,seed,n,violation_rate
+fashion_sn_ab,ball_noise,1,1,0.0
+fashion_sn_ab,online,0,18,0.0
+fashion_sn_ab,online,1,18,0.0
+fashion_sn_ab,online,2,18,0.0
+mnist_3v8,online,0,18,0.0
+mnist_3v8,online,1,16,0.0
+mnist_3v8,online,2,16,0.0

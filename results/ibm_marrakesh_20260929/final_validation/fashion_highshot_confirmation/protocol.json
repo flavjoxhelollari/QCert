@@ -1,0 +1,19 @@
+{
+  "purpose": "High-shot follow-up confirmation of sampled Fashion hardware attack flip from final preregistered batch.",
+  "parent_job_id": "dau2rc3ojkfs738rf7p0",
+  "task": "fashion_sn_ab",
+  "seed": 2,
+  "point": 555,
+  "label": 0,
+  "shots_per_binding": 98304,
+  "delta_confirm": 0.01,
+  "r_general": 0.035877,
+  "r_product": 0.071753,
+  "proxy_boundary": 0.73125,
+  "attack_radius": 0.804375,
+  "proxy_margin": -0.17931588549967192,
+  "bindings": [
+    "clean frozen binding",
+    "attack frozen binding"
+  ]
+}
