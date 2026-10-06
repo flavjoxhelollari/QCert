@@ -32,7 +32,7 @@ counts. It also checks the frozen validation plan against its pre-registered SHA
 python -m venv .venv && source .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # or a CUDA build
 pip install -e ".[quantum,data,test]"
-pytest -q                                                            # 21 tests
+pytest -q                                                            # 25 tests
 ```
 
 `quantum` pins the exact Qiskit stack recorded in the Runtime job metadata
@@ -96,6 +96,25 @@ python scripts/run_final_validation.py --root results/run --tag <tag> analyze
 
 `--local-fake` (Stage 1/2) runs the full protocol against the `qiskit-ibm-runtime` fake backend
 of the same name without an account.
+
+### Reviewer follow-up campaign (`scripts/campaign.sh`, `qtcert/campaign.py`)
+
+Extends the Stage 1/2 protocol, on the frozen E1 checkpoints, along the axes raised in review:
+
+| Arm | What | Stage-1 cost |
+|---|---|---|
+| `cross_backend` | same 6 models on a second processor (default `ibm_fez`) | 264 circuits, 1.1 M shots |
+| `scale` | 4 tasks × 10 seeds on `ibm_marrakesh` | 1760 circuits, 7.2 M shots (~33 QPU min) |
+| `drift` | the 6 models in ≥3 calibration windows ≥24 h apart, tested against a simultaneous finite-shot band | 264 circuits per window |
+
+```bash
+bash scripts/campaign.sh budget
+SUBMIT= bash scripts/campaign.sh cross_backend      # dry run first
+bash scripts/campaign.sh cross_backend && bash scripts/campaign.sh cross_backend-finish
+SCALE_SEEDS="0 1 2 3 4" bash scripts/campaign.sh scale && bash scripts/campaign.sh scale-finish
+W=1 bash scripts/campaign.sh drift && W=1 bash scripts/campaign.sh drift-finish   # then W=2, W=3 on later days
+bash scripts/campaign.sh report    # writes paper/generated/*.tex, filling Section "sec:campaign"
+```
 
 ### Decision rules of the final validation (`qtcert/final_validation.py`)
 
