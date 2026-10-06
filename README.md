@@ -137,6 +137,7 @@ With `s = √q·√(2 ln(4q/δ)/N)` (failure probability δ/2 per test, δ = 0.0
 | Stage 2 (6 models) | see `stage2_jobs.json` | 4096 | 129 | `stage2_*` |
 | PRE/ATTACK/POST validation | `dau2rc3ojkfs738rf7p0` | 8192 | 41 | `final_validation/` |
 | High-shot Fashion follow-up | `dau2vbrojkfs738rfdvg` | 98 304 | 54 | `final_validation/fashion_highshot_confirmation/` |
+| One-week replay (PRE + ATTACK) | `db2m4au8v0ts73c32ve0` | 8192 | 28 | `final_validation/replay_20261006/` |
 
 ## Repository layout
 

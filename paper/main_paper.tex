@@ -55,8 +55,6 @@
 \newcommand{\rdev}{r^\star_{\mathrm{dev}}}
 \newcommand{\rsim}{r^\star_{\mathrm{sim}}}
 
-% TODO: set from the IBM job metrics of db2m4au8v0ts73c32ve0 (job.metrics()['usage']['quantum_seconds']).
-\newcommand{\ReplayQPUSeconds}{\textbf{??}}
 \begin{document}
 
 \title{Transfer-Aware Certified Robustness for Hybrid Quantum--Classical Machine Learning}
@@ -614,7 +612,7 @@ After the in-radius protocol was frozen, we specified and froze a positive-contr
 The PRE and POST clean measurements in the same validation job provide a short-window stationarity diagnostic. We report pairwise-margin lower bounds and feature-space PRE--POST deviations, but do not convert the observed maximum replay deviation into a uniform temporal-drift constant. Separately, all stored hardware radii are recomputed offline for $\conf\in\{0.05,0.01,0.001\}$ and future-query budgets $Q\in\{1,100\}$ using Eq.~\eqref{eq:repeated-query-pad}; no additional QPU execution is required.
 
 \paragraph{Execution accounting and reproducibility.}
-Runtime metrics record 300 QPU-seconds for Stage~1, 129 seconds for Stage~2, 41 seconds for the six-point PRE/ATTACK/POST validation job, 54 seconds for the high-shot Fashion confirmation, and \ReplayQPUSeconds{} seconds for the one-week replay (2026-10-06), for $524+\ReplayQPUSeconds$ QPU-seconds in total. The final validation plan, Runtime identifiers, backend snapshots, exact submitted-circuit records, and analysis outputs are archived in the reproducibility artifact; the plan hash and final job identifiers are reported in Appendix~\ref{app:validation-details}.
+Runtime metrics record 300 QPU-seconds for Stage~1, 129 seconds for Stage~2, 41 seconds for the six-point PRE/ATTACK/POST validation job, 54 seconds for the high-shot Fashion confirmation, and 28 seconds for the one-week replay (2026-10-06), for 552 QPU-seconds (9.2 minutes) in total. The final validation plan, Runtime identifiers, backend snapshots, exact submitted-circuit records, and analysis outputs are archived in the reproducibility artifact; the plan hash and final job identifiers are reported in Appendix~\ref{app:validation-details}.
 
 \subsection{Additional validation analyses}
 Beyond the main hierarchy and in-radius stress tests, the analysis includes (i) architecture-level empirical PGD boundary searches on the $q\in\{4,6,8\}$, $L\in\{2,4\}$ checkpoints; (ii) the Marrakesh beyond-boundary positive control; (iii) the same-window PRE/POST replay; and (iv) $\conf/Q$ confidence-budget sensitivity. The model seed remains the inferential unit; point-level attacks and replay measurements are treated as structured diagnostics rather than independent replications.
