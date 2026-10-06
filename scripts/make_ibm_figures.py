@@ -66,9 +66,9 @@ def sandwich():
                    label="Product-$K$ lower bound" if y == 0 else None)
         rp = Rp[(Rp.task == task) & (Rp.seed == seed) & (Rp.point == point)].rdev_lower_general.iloc[0]
         ax.scatter([rp], [y + 0.18], s=42, marker="v", color=PALETTE["sim"], zorder=3,
-                   label="Lower bound, replay (Oct 6)" if y == 0 else None)
+                   label="Oct 6 lower-bound replay (diagnostic)" if y == 0 else None)
         ax.scatter([up], [y], s=70, marker="X", color=PALETTE["ball_safe"], zorder=3,
-                   label="Confirmed attack (upper)" if y == 0 else None)
+                   label="Confirmed attack, Sep 29 (upper)" if y == 0 else None)
         ax.annotate(f"{up / lo:.1f}$\\times$", ((lo * up) ** 0.5, y - 0.28), ha="center", fontsize=8, color=INK)
     ax.set_xscale("log")
     ax.set_yticks(range(len(rows)), [TASK_LABELS[r[0]] for r in rows])
