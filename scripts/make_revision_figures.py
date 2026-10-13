@@ -62,7 +62,9 @@ def fig2_means(E1, eps, out, device, strategy):
                  for _, g in st.groupby("seed")]
             M = [m for m in M if len(m)]
             if M:
-                ax.plot(eps, np.mean(M, axis=0), color=PALETTE[mode], lw=1.6, label=LABELS[mode])
+                # the two propagated balls are both ~0; dash them so neither hides the other
+                ls = {"ball_noise": (0, (4, 2)), "ball_safe": (2, (4, 2))}.get(mode, "-")
+                ax.plot(eps, np.mean(M, axis=0), color=PALETTE[mode], lw=1.6, ls=ls, label=LABELS[mode])
         ax.set_title(TASK_LABELS.get(task, task), fontsize=8)
         ax.set_xlabel(r"$\ell_2$ radius $\varepsilon$")
         ax.set_ylim(-0.02, 1.02)
@@ -100,7 +102,7 @@ def fig2b_attack(E1, E2e, out, device, strategy):
         ax.set_ylim(-0.02, 1.02)
         ax.grid(axis="y", color="#e6e6e6", lw=0.6)
         ax.spines[["top", "right"]].set_visible(False)
-    axes[0, 0].set_ylabel("Accuracy (seed mean, 95% CI)")
+    axes[0, 0].set_ylabel("Accuracy")
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.tight_layout(rect=(0, 0, 1, 0.82))
     fig.legend(h, l, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.0), frameon=False, fontsize=7)
@@ -132,7 +134,8 @@ def fig3_bars(E1, out, device, strategy):
     for i, t in enumerate(tasks):
         ax.text(x[i] + 1.5 * w, best.loc[t, "hi"] + 0.004, f"{best.loc[t, 'mean'] / base[t]:.2f}$\\times$",
                 ha="center", va="bottom", fontsize=7)
-    ax.set_xticks(x, [TASK_LABELS.get(t, t) for t in tasks], fontsize=8)
+    wrap = lambda t: TASK_LABELS.get(t, t).replace(" vs ", "\nvs ")
+    ax.set_xticks(x, [wrap(t) for t in tasks], fontsize=8)
     ax.set_ylabel("Simulator cACR")
     ax.set_ylim(0, None)
     ax.grid(axis="y", color="#e6e6e6", lw=0.6)
