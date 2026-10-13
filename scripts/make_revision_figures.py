@@ -3,10 +3,12 @@
 Follows the Oct-2026 co-author review:
   * Fig. 2  -> seed-mean certified-accuracy curves only (no overlapping CI bands, no PGD markers);
   * Fig. 2b -> the empirical PGD check moved to its own figure, next to the online certificate;
-  * Fig. 3  -> the analytical-tightening comparison as grouped bars instead of lines.
+  * Fig. 3  -> the analytical-tightening comparison as grouped bars instead of lines;
+  * Fig. 5  -> shot scaling redrawn in the shared colours (online = black, anchor audit = orange).
 
     python scripts/make_revision_figures.py --root /content/drive/MyDrive/QTCERT_RESULTS
-    # writes paper/figures/E1_certified_accuracy_means.pdf, E2_pgd_vs_online.pdf, E7_tightening_bars.pdf
+    # writes paper/figures/E1_certified_accuracy_means.pdf, E2_pgd_vs_online.pdf, E7_tightening_bars.pdf,
+    #        E3_shot_scaling_<task>.pdf
 
 Reads only raw/E1/*.csv and raw/E2_empirical/*.csv, so it works on both the pre- and post-audit
 result layouts and never touches the results directory's config lock.
@@ -144,6 +146,34 @@ def fig3_bars(E1, out, device, strategy):
     _save(fig, out, "E7_tightening_bars")
 
 
+def fig5_shots(E3, out, device, strategy):
+    """Shot scaling (paper Fig. 5): conditional online and anchor-audit radius vs N, one file per task."""
+    if not len(E3):
+        print("no raw/E3 results; skipping the shot-scaling figure")
+        return
+    from qtcert.plots import band
+    sub = E3[(E3.device == device) & (E3.strategy == strategy)]
+    for task, g in sub.groupby("task"):
+        Ns = np.sort(g.shots.unique())
+        fig, ax = plt.subplots(figsize=(WIDTH / 2, 2.3))
+        for mode in ("online", "audit"):
+            col = f"cacr_{mode}"
+            if col not in g or g[col].isna().all():
+                continue
+            P = g.pivot_table(index="seed", columns="shots", values=col, aggfunc="mean").reindex(columns=Ns)
+            band(ax, Ns, P.values, PALETTE[mode], LABELS[mode], marker="o")
+        ax.set_xscale("log", base=2)
+        ax.set_xticks(Ns, [f"{n // 1024}k" if n >= 1024 else str(n) for n in Ns], fontsize=7)
+        ax.set_xlabel("Shots per query $N$")
+        ax.set_ylabel("cACR")
+        ax.set_ylim(bottom=0)
+        ax.set_title(TASK_LABELS.get(task, task), fontsize=8)
+        ax.grid(axis="y", color="#e6e6e6", lw=0.6)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.legend(fontsize=7, frameon=False, loc="upper left")
+        _save(fig, out, f"E3_shot_scaling_{task}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", required=True, help="results directory of the simulation suite")
@@ -160,6 +190,7 @@ def main():
     fig2_means(E1, eps, out, a.device, a.strategy)
     fig2b_attack(E1, _read(root, "E2_empirical"), out, a.device, a.strategy)
     fig3_bars(E1, out, a.device, a.strategy)
+    fig5_shots(_read(root, "E3"), out, a.device, a.strategy)
 
 
 if __name__ == "__main__":
