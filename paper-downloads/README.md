@@ -1,6 +1,12 @@
-# Updated QCert paper and figure PDFs
+# QCert paper downloads
 
-- `QCert_updated_paper.zip`: updated IEEE LaTeX, compiled 29-page manuscript, bibliography, all figure assets, and a source-change patch. Upload the complete ZIP into Overleaf and choose `main_paper.tex`.
-- `QCert_six_figure_PDFs.zip`: the six new figures as individual PDFs.
+The latest revision is under `final/`:
 
-The manuscript distinguishes original hardware measurements from same-observation reanalysis and analytical controls. The reduced-shot budget is not a new hardware run. The final LaTeX compilation has no missing citations, undefined references, or overfull boxes.
+- `final/QCert_final_update.zip`: clean Overleaf project, corrected LaTeX, compiled paper and all 21 publication figure PDFs.
+- `final/main_paper.tex`: updated source directly.
+- `final/main_paper.pdf`: compiled 30-page paper.
+- `final/QCert_final_figures_PDFs.zip`: all publication figure PDFs.
+- `final/QCert_reproducibility.zip`: plotting sources, data and verification records.
+
+Earlier ZIPs outside `final/` are retained as previous versions. See the README in
+`final/` for scope and the explicitly remaining checkpoint-dependent audit export.
