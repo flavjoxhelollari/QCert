@@ -8,3 +8,5 @@
 6. Removed Type 3 fonts and stale cropped-page captions; converted remaining cited raster chart assets to lossless PDF wrappers.
 7. Preserved the honest 11/12 trained-model audit scope and supplied a checkpoint-dependent repair cell.
 8. Included figure data, source scripts, numerical checks, a source diff and the complete compiled manuscript.
+
+9. Redesigned Figure 9 with shared-scale local ball views, full-distance radius brackets and horizontal hardware margin intervals; updated its paragraph and caption using the original archived measurements.

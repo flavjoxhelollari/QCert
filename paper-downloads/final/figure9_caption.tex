@@ -1,0 +1,31 @@
+\paragraph{Visualizing the certified region and attack endpoint.}
+Figure~\ref{fig:hardware-balls} separates the local guaranteed
+neighborhood from the full distance bracket and its hardware evidence.
+The circle panels share a common PCA-coordinate scale, and the
+radius brackets share a common distance scale. The confirmed endpoint
+supplies an upper bound on the nearest expected-device boundary
+distance; its location remains unresolved between the certified lower
+bound and that endpoint.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/hardware_balls_and_confirmed_attacks.pdf}
+\caption{Certified neighborhoods, radius brackets, and original Marrakesh
+confirmation evidence. Each row is one selected example.
+(a) Local orthonormal PCA-space sections, with the clean input at the
+origin and the horizontal axis aligned with the frozen attack direction.
+Solid circles have the original same-window expected-device
+general-state radius $R$; dashed circles have radius $2R$, conditional
+on a product pre-encoding state. Both rows use the same local scale.
+(b) Full-scale brackets $R\le r_{\mathrm{dev}}\le U$ with a common
+distance axis. Crosses mark statistically confirmed adversarial
+endpoints at distance $U$; the gray intervals leave the nearest
+boundary distance unresolved. The ratios $U/R$ compare found
+endpoints to certified lower bounds, not to a known true radius.
+(c) Normalized margin estimates and original coordinate-based
+concentration intervals, with 99\% joint clean/attack coverage
+per example under stationarity. Clean intervals are positive and
+attack intervals are negative. No new QPU queries are used.}
+\label{fig:hardware-balls}
+\end{figure*}
+

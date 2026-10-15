@@ -186,7 +186,57 @@
  The clean input is $x_i=(\pi/2-0.2)/4$. We sweep 41 correlation
  angles from $0$ to $\pi/4$ and compare the general-state certificate,
  the incorrectly applied product-state formula, and the analytically
-@@ -996,7 +1022,7 @@
+@@ -956,26 +982,33 @@
+ 
+ 
+ \paragraph{Visualizing the certified region and attack endpoint.}
+-Figure~\ref{fig:hardware-balls} places the guaranteed general-state
+-ball, conditional product-state companion, and confirmed adversarial
+-endpoint in a metric-preserving section through each clean input.
+-The endpoint supplies an upper bound, not the location of the
+-nearest boundary. The unresolved region between the lower ball and
+-the endpoint is therefore left without an inferred decision boundary.
++Figure~\ref{fig:hardware-balls} separates the local guaranteed
++neighborhood from the full distance bracket and its hardware evidence.
++The circle panels share a common PCA-coordinate scale, and the
++radius brackets share a common distance scale. The confirmed endpoint
++supplies an upper bound on the nearest expected-device boundary
++distance; its location remains unresolved between the certified lower
++bound and that endpoint.
+ 
+ \begin{figure*}[t]
+ \centering
+ \includegraphics[width=0.96\textwidth]{figures/hardware_balls_and_confirmed_attacks.pdf}
+-\caption{Certified balls and originally confirmed Marrakesh attacks.
+-Top: orthonormal PCA-space sections through the clean input and
+-frozen attack direction; insets resolve the small guaranteed regions.
+-Solid circles use the original same-window expected-device
+-general-state lower bounds, and dashed circles show conditional
+-product-state companions. Crosses mark confirmed adversarial
+-endpoints, not nearest boundary points. Bottom: normalized margin
+-estimates and coordinate-based concentration intervals from the
+-original execution window, with 99\% joint clean/attack coverage
+-per example. The attack intervals lie below zero.}
++\caption{Certified neighborhoods, radius brackets, and original Marrakesh
++confirmation evidence. Each row is one selected example.
++(a) Local orthonormal PCA-space sections, with the clean input at the
++origin and the horizontal axis aligned with the frozen attack direction.
++Solid circles have the original same-window expected-device
++general-state radius $R$; dashed circles have radius $2R$, conditional
++on a product pre-encoding state. Both rows use the same local scale.
++(b) Full-scale brackets $R\le r_{\mathrm{dev}}\le U$ with a common
++distance axis. Crosses mark statistically confirmed adversarial
++endpoints at distance $U$; the gray intervals leave the nearest
++boundary distance unresolved. The ratios $U/R$ compare found
++endpoints to certified lower bounds, not to a known true radius.
++(c) Normalized margin estimates and original coordinate-based
++concentration intervals, with 99\% joint clean/attack coverage
++per example under stationarity. Clean intervals are positive and
++attack intervals are negative. No new QPU queries are used.}
+ \label{fig:hardware-balls}
+ \end{figure*}
+ 
+@@ -996,7 +1029,7 @@
  All six archived attack bindings have verified feasible realizations.
  These are feasible images, not certified minimum-norm pixel attacks.
  For the original raw clean image $\tilde x$, let
@@ -195,7 +245,7 @@
  $\underline r_{\rm dev}$ pulls back conservatively to
  \begin{equation}
  \underline r_{\rm pix}
-@@ -1022,11 +1048,11 @@
+@@ -1022,11 +1055,11 @@
  
  \begin{figure*}[t]
  \centering
@@ -209,7 +259,7 @@
  All displayed inputs lie in $[0,1]^{784}$; attack PCA reprojection
  errors are below $10^{-9}$. Numerical mismatch is charged in the
  lower bounds and attack confirmations. Interior points are certified
-@@ -1041,10 +1067,17 @@
+@@ -1041,10 +1074,17 @@
  
  \begin{figure*}[!t]
  \centering
@@ -231,7 +281,7 @@
  \label{fig:hardware-main}
  \end{figure*}
  
-@@ -1275,7 +1308,7 @@
+@@ -1275,7 +1315,7 @@
  \widehat m_{yj}(x')
  \ge \widehat m_{yj}(x)-c_{yj}(\sx+\stest+\Kdev\epsilon).
  \end{equation}
@@ -240,7 +290,7 @@
  
  
  \subsection{Proof of Corollary~\ref{cor:scalar-margin}}
-@@ -1439,6 +1472,13 @@
+@@ -1439,6 +1479,13 @@
  12000 model--input evaluations per budget level, not 12000 distinct
  images or physical-device observations. Inputs are unbounded PCA
  coordinates and are not clipped to $[0,1]$.
@@ -254,7 +304,7 @@
  
  The search cap is $1.2$. Three nested profiles use cumulative
  nominal gradient-evaluation budgets of 1640, 5240, and 12240 per
-@@ -1457,7 +1497,7 @@
+@@ -1457,7 +1504,7 @@
  The exported independent CUDA-Q endpoint audit covers 11 of the
  12 task/seed/target cases, with maximum recorded logit discrepancy
  $6.22\times10^{-15}$. The Fashion seed~2 affine-proxy verification
@@ -263,7 +313,7 @@
  a complete independent audit of all final counterexamples. Attack
  budget convergence concerns the tested search procedures and does
  not establish global minimum-distance optimality.
-@@ -1498,7 +1538,7 @@
+@@ -1498,7 +1545,7 @@
  
  \begin{figure}[t]
  \centering
@@ -272,11 +322,10 @@
  \caption{Analytically sufficient future-shot budget to preserve
  the original positive general-state online radii at the same
  95\% per-certificate confidence. The clean query stays at 4096
-@@ -1508,6 +1548,38 @@
- \label{fig:future-shot-budget}
+@@ -1509,6 +1556,38 @@
  \end{figure}
  
-+
+ 
 +
 +\subsection{Exact circuit and normalization of the correlation control}
 +\label{app:correlation-circuit}
@@ -308,10 +357,11 @@
 +is $(1,1,1,1)/2$, so the two-dimensional drawing is a section of
 +the four-dimensional classifier, not a dimensionality-reduction
 +projection of data. No hardware observations enter this control.
- 
++
  \subsection{Hardware ISA and Runtime audit}
  The archived Runtime records permit a post hoc audit of the exact submitted circuits rather than only the source-level circuit generator. All six Stage~1 and six Stage~2 jobs expose one parameterized ISA circuit with 20 parameters and depth 66. In every circuit, each encoded coordinate occurs once in a local $R_z\!\bigl(\pi+\alpha\phi_i(x)\bigr)$ instruction (compiled parameter \texttt{x[i]}) before the entangling ansatz. The six-point validation job and the high-shot confirmation reuse the recovered Stage~1 ISA circuit object rather than retranspiling, so they execute the same four physical qubits and the same parameterized $R_z$ structure by construction.
-@@ -1597,14 +1669,14 @@
+ % Optional (zero QPU): fetch job.inputs for the two validation jobs and add
+@@ -1597,14 +1676,14 @@
  
  \begin{figure}[!ht]
  \centering
