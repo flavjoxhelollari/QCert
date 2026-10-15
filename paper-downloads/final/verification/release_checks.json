@@ -1,0 +1,83 @@
+{
+  "same_observation_reanalysis": {
+    "vector_pad": 0.10614260193206924,
+    "scalar_pad": 0.09251294920629989,
+    "acr": {
+      "mnist_3v8": {
+        "old": 0.035180688321526356,
+        "new": 0.038117054416917706,
+        "relative_increase_percent": 8.346528267312635
+      },
+      "fashion_sn_ab": {
+        "old": 0.06291461547435753,
+        "new": 0.06600431451989063,
+        "relative_increase_percent": 4.910940045071688
+      }
+    },
+    "sufficient_future_shots": 2444,
+    "future_shot_saving_percent": 40.33203125
+  },
+  "semantics_checks": {
+    "old_zero_radius_example_failure": 0.495,
+    "new_exact_same_input_cases": 28,
+    "largest_joint_issuance_and_failure": 5.559621238603141e-07
+  },
+  "pixel_realizations": [
+    {
+      "case": "mnist_3v8_s0_p711",
+      "distance": 1.2751184532592366,
+      "pca_attack_reprojection_error": 9.708990554335351e-10,
+      "expected_pixel_lower": 0.04675174988042879
+    },
+    {
+      "case": "fashion_sn_ab_s2_p555",
+      "distance": 1.1227423862195054,
+      "pca_attack_reprojection_error": 9.849502904442544e-10,
+      "expected_pixel_lower": 0.06162850720209333
+    }
+  ],
+  "attack_counts": [
+    3069,
+    3078,
+    3080
+  ],
+  "production": {
+    "pages": 30,
+    "figure_caption_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "cited_figure_pdfs": 21,
+    "type3_fonts": 0,
+    "overfull_boxes": 0,
+    "unresolved_references": 0,
+    "duplicate_extracted_figure_captions": 0
+  },
+  "audit_scope": {
+    "independent_cudaq_cases_verified": 11,
+    "cases_expected": 12,
+    "missing_case": "fashion_sn_ab_s2_marrakesh_proxy",
+    "missing_rows": 1000,
+    "missing_found_counterexamples": 221,
+    "repair_executed": false,
+    "reason": "Original trained checkpoints are not present in the uploaded archive."
+  }
+}
