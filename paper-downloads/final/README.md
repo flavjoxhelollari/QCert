@@ -9,7 +9,7 @@ This clean project includes only the 21 final figure PDFs, not the legacy raw
 figure inputs. All PDFs in this package have no Type 3 fonts. Original cropped
 artwork has been cleaned without changing the plotted data. New figures include
 the requested overview edits, consistent colors and shared pixel-change scale.
-The validated ACR/shot-budget numbers are retained. See `CHANGES.md` and the diff.
+Figure 9 now separates shared-scale certified neighborhoods, full-distance radius brackets and hardware margin intervals. The validated ACR/shot-budget numbers are retained. See `CHANGES.md` and the diff.
 
 `verification/release_checks.json` records checked arithmetic, font/reference
 checks and the remaining audit scope. No new QPU experiments are claimed.
