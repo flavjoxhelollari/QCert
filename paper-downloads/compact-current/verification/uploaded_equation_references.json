@@ -1,0 +1,172 @@
+{
+  "eq:pipeline": {
+    "number": "1",
+    "page": 5,
+    "anchor": "equation.1"
+  },
+  "eq:rsim": {
+    "number": "2",
+    "page": 6,
+    "anchor": "equation.2"
+  },
+  "eq:rdev": {
+    "number": "3",
+    "page": 6,
+    "anchor": "equation.3"
+  },
+  "eq:online-def": {
+    "number": "4",
+    "page": 6,
+    "anchor": "equation.4"
+  },
+  "eq:acr": {
+    "number": "6",
+    "page": 8,
+    "anchor": "equation.6"
+  },
+  "eq:chain": {
+    "number": "8",
+    "page": 8,
+    "anchor": "equation.8"
+  },
+  "eq:local-pauli-encoder": {
+    "number": "9",
+    "page": 9,
+    "anchor": "equation.9"
+  },
+  "eq:encoder-prod": {
+    "number": "10",
+    "page": 10,
+    "anchor": "equation.10"
+  },
+  "eq:encoder-gen": {
+    "number": "11",
+    "page": 10,
+    "anchor": "equation.11"
+  },
+  "eq:meas-lip": {
+    "number": "12",
+    "page": 10,
+    "anchor": "equation.12"
+  },
+  "eq:Kin": {
+    "number": "16",
+    "page": 11,
+    "anchor": "equation.16"
+  },
+  "eq:pairwise": {
+    "number": "4.1",
+    "page": 11,
+    "anchor": "equation.16"
+  },
+  "eq:pad-general": {
+    "number": "17",
+    "page": 11,
+    "anchor": "equation.17"
+  },
+  "eq:pads": {
+    "number": "20",
+    "page": 11,
+    "anchor": "equation.20"
+  },
+  "eq:repeated-query-pad": {
+    "number": "21",
+    "page": 12,
+    "anchor": "equation.21"
+  },
+  "eq:drift-assumption": {
+    "number": "1",
+    "page": 12,
+    "anchor": "assumption.1"
+  },
+  "eq:offline-condition": {
+    "number": "22",
+    "page": 12,
+    "anchor": "equation.22"
+  },
+  "eq:offline-radius": {
+    "number": "23",
+    "page": 12,
+    "anchor": "equation.23"
+  },
+  "eq:structured": {
+    "number": "4.3",
+    "page": 12,
+    "anchor": "equation.23"
+  },
+  "eq:direct-radius": {
+    "number": "25",
+    "page": 13,
+    "anchor": "equation.25"
+  },
+  "eq:Kdev": {
+    "number": "26",
+    "page": 13,
+    "anchor": "equation.26"
+  },
+  "eq:deploy-factor": {
+    "number": "1",
+    "page": 13,
+    "anchor": "corollary.1"
+  },
+  "eq:online-radius": {
+    "number": "27",
+    "page": 14,
+    "anchor": "equation.27"
+  },
+  "eq:temporal-drift": {
+    "number": "2",
+    "page": 14,
+    "anchor": "corollary.2"
+  },
+  "eq:online-radius-drift": {
+    "number": "28",
+    "page": 14,
+    "anchor": "equation.28"
+  },
+  "eq:rdev-lower": {
+    "number": "29",
+    "page": 15,
+    "anchor": "equation.29"
+  },
+  "eq:theorem-K": {
+    "number": "30",
+    "page": 15,
+    "anchor": "equation.30"
+  },
+  "eq:scalar-margin-pad": {
+    "number": "32",
+    "page": 15,
+    "anchor": "equation.32"
+  },
+  "eq:scalar-margin-radius": {
+    "number": "33",
+    "page": 16,
+    "anchor": "equation.33"
+  },
+  "eq:correlation-control-margin": {
+    "number": "6.7",
+    "page": 24,
+    "anchor": "subsection.6.7"
+  },
+  "eq:confirmed-attack": {
+    "number": "7.4",
+    "page": 27,
+    "anchor": "subsection.7.4"
+  },
+  "eq:pixel-reconstruction-charge": {
+    "number": "34",
+    "page": 29,
+    "anchor": "equation.34"
+  },
+  "eq:replay-band": {
+    "number": "35",
+    "page": 31,
+    "anchor": "equation.35"
+  },
+  "eq:replay-band-joint": {
+    "number": "36",
+    "page": 31,
+    "anchor": "equation.36"
+  }
+}

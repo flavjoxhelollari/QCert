@@ -1,0 +1,111 @@
+{
+  "source_sha256": "08ac2cabd15d9993d38794bd6728aa38c5eb1dfc307dba37a4178a7862132002",
+  "before_pages": 48,
+  "after_pages": 41,
+  "pages_saved": 7,
+  "percentage_reduction": 14.583333333333334,
+  "body_content_matches_after_recorded_layout_normalization": true,
+  "equivalent_definition_blocks": 2,
+  "unchanged_figure_environments": 20,
+  "unchanged_figure_asset_bytes": 23,
+  "preserved_tables": 10,
+  "reflowed_tables_with_every_data_cell_checked": [
+    "tab:related-comparison",
+    "tab:modes"
+  ],
+  "equation_labels_with_valid_numbered_equation_anchors": 34,
+  "repaired_references": {
+    "eq:pairwise": {
+      "before": {
+        "number": "4.1",
+        "page": 11,
+        "anchor": "equation.16"
+      },
+      "after": {
+        "number": "17",
+        "page": 10,
+        "anchor": "equation.17"
+      }
+    },
+    "eq:drift-assumption": {
+      "before": {
+        "number": "1",
+        "page": 12,
+        "anchor": "assumption.1"
+      },
+      "after": {
+        "number": "23",
+        "page": 11,
+        "anchor": "equation.23"
+      }
+    },
+    "eq:structured": {
+      "before": {
+        "number": "4.3",
+        "page": 12,
+        "anchor": "equation.23"
+      },
+      "after": {
+        "number": "26",
+        "page": 11,
+        "anchor": "equation.26"
+      }
+    },
+    "eq:deploy-factor": {
+      "before": {
+        "number": "1",
+        "page": 13,
+        "anchor": "corollary.1"
+      },
+      "after": {
+        "number": "30",
+        "page": 12,
+        "anchor": "equation.30"
+      }
+    },
+    "eq:temporal-drift": {
+      "before": {
+        "number": "2",
+        "page": 14,
+        "anchor": "corollary.2"
+      },
+      "after": {
+        "number": "32",
+        "page": 13,
+        "anchor": "equation.32"
+      }
+    },
+    "eq:correlation-control-margin": {
+      "before": {
+        "number": "6.7",
+        "page": 24,
+        "anchor": "subsection.6.7"
+      },
+      "after": {
+        "number": "40",
+        "page": 21,
+        "anchor": "equation.40"
+      }
+    },
+    "eq:confirmed-attack": {
+      "before": {
+        "number": "7.4",
+        "page": 27,
+        "anchor": "subsection.7.4"
+      },
+      "after": {
+        "number": "41",
+        "page": 24,
+        "anchor": "equation.41"
+      }
+    }
+  },
+  "before_page_size_pt": [
+    612,
+    792
+  ],
+  "after_page_size_pt": [
+    486.0,
+    720.0
+  ]
+}

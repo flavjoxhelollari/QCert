@@ -1,0 +1,14 @@
+[
+  {
+    "name": "radius_definitions",
+    "before": "\\begin{definition}[Expected-function robustness radii]\\label{def:radii}\nFor a fixed reference label $y$, the robustness radii of the two expected\nclassifiers are\n\\begin{equation}\\label{eq:rsim}\n  \\rsim(x;y) \\;=\\; \\inf_{x'\\in X}\\,\\bigl\\{\\norm{x'-x}_2 \\;:\\; \\argmax_k \\Fsim_k(x')\\neq y\\bigr\\},\n\\end{equation}\n\\begin{equation}\\label{eq:rdev}\n  \\rdev(x;y) \\;=\\; \\inf_{x'\\in X}\\,\\bigl\\{\\norm{x'-x}_2 \\;:\\; \\argmax_k \\Fdev_k(x')\\neq y\\bigr\\}.\n\\end{equation}\n\\end{definition}",
+    "after": "\\begin{definition}[Expected-function robustness radii]\\label{def:radii}\nFor a fixed reference label $y$, the robustness radii of the two expected\nclassifiers are\n\\begin{align}\n\\rsim(x;y)&=\\inf\\bigl\\{\\norm{x'-x}_2:x'\\in X,\\ \\argmax_k\\Fsim_k(x')\\ne y\\bigr\\},\\label{eq:rsim}\\\\\n\\rdev(x;y)&=\\inf\\bigl\\{\\norm{x'-x}_2:x'\\in X,\\ \\argmax_k\\Fdev_k(x')\\ne y\\bigr\\}.\\label{eq:rdev}\n\\end{align}\n\\end{definition}",
+    "review": "Equivalent notation and line wrapping; no bound or assumption changed."
+  },
+  {
+    "name": "anchor_definitions",
+    "before": "Recall $\\delta_z(x)=\\zdev(x)-\\zsim(x)$. Given calibration anchors $\\mathcal A\\subseteq X$, define $\\ghatz=\\max_{a\\in\\mathcal A}\\norm{\\zhat(a)-\\zsim(a)}_2$, \n$T_0=\\ghatz+\\scal$, and $\\rhoA(x)=\\min_{a\\in\\mathcal A}\\norm{x-a}_2$.\n\n",
+    "after": "Recall $\\delta_z(x)=\\zdev(x)-\\zsim(x)$. Given calibration anchors $\\mathcal A\\subseteq X$, define\n\\begin{equation*}\n\\begin{aligned}\n\\ghatz&=\\max_{a\\in\\mathcal A}\\norm{\\zhat(a)-\\zsim(a)}_2,\n& T_0&=\\ghatz+\\scal,\\\\\n\\rhoA(x)&=\\min_{a\\in\\mathcal A}\\norm{x-a}_2.\n\\end{aligned}\n\\end{equation*}\n\n",
+    "review": "Equivalent notation and line wrapping; no bound or assumption changed."
+  }
+]

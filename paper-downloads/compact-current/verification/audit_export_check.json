@@ -1,0 +1,25 @@
+{
+  "case_counts": {
+    "fashion_sn_ab_s0_marrakesh_proxy": 1000,
+    "fashion_sn_ab_s0_simulator": 1000,
+    "fashion_sn_ab_s1_marrakesh_proxy": 1000,
+    "fashion_sn_ab_s1_simulator": 1000,
+    "fashion_sn_ab_s2_simulator": 1000,
+    "mnist_3v8_s0_marrakesh_proxy": 1000,
+    "mnist_3v8_s0_simulator": 1000,
+    "mnist_3v8_s1_marrakesh_proxy": 1000,
+    "mnist_3v8_s1_simulator": 1000,
+    "mnist_3v8_s2_marrakesh_proxy": 1000,
+    "mnist_3v8_s2_simulator": 1000
+  },
+  "cases_exported": 11,
+  "cases_expected": 12,
+  "missing_case": "fashion_sn_ab_s2_marrakesh_proxy",
+  "missing_rows": 1000,
+  "missing_clean_correct_found_counterexamples": 221,
+  "max_exported_logit_error": 6.2172489379008774e-15,
+  "repair_executed": false,
+  "required_original_checkpoint_sha256": "17096f1da1f3a071d4c9463891a53ef57300bcc5aebe293a4195b1b26e50ac88",
+  "checkpoint_search_result": "Only small local MNIST smoke-training checkpoints are present; no original Fashion checkpoint.",
+  "export_sha256": "15cc011c6e5272f0537621143ec76c75a5a6279a02c77584d71ab4df6f4f6eab"
+}

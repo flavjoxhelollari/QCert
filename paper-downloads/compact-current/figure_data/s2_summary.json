@@ -1,0 +1,11 @@
+{
+  "q": 4,
+  "bias": 0.02,
+  "clean_sum": 1.3707963267948966,
+  "r_general": 0.10933466539753062,
+  "r_true": 0.11000066678669529,
+  "r_product_misapplied": 0.21866933079506123,
+  "counterexample_distance": 0.16433499879087826,
+  "counterexample_margin": -0.10831524863669835,
+  "scope": "Analytic Rz/GHZ control; identity encoder, fixed decoding, no shots. Not a trained MNIST model or hardware measurement."
+}

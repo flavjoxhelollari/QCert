@@ -1,0 +1,28 @@
+{
+  "case": "fashion_sn_ab_s2_p555",
+  "hardware_certification_ordinal": 555,
+  "pca_distance": 0.8043749999999998,
+  "pixel_distance": 1.1227423862195054,
+  "expected_pca_lower_bound": 0.06163005397157891,
+  "expected_pixel_lower_bound": 0.06162850720209333,
+  "clean_representative_change_l2": 0.0,
+  "projection_operator_norm": 1.000000004545901,
+  "clean_lift": {
+    "pca_residual_l2": 1.546489328495528e-06,
+    "pixel_min": 0.0,
+    "pixel_max": 1.0,
+    "scope": "Original raw test image; reconstruction mismatch is charged in the radius."
+  },
+  "attack_lift": {
+    "iterations": 188,
+    "pca_residual_l2": 9.849502904442544e-10,
+    "pixel_min": 0.0,
+    "pixel_max": 1.0
+  },
+  "original_attack_margin_upper": -0.0135160963976247,
+  "transported_attack_margin_upper": -0.01351605394674756,
+  "confidence_per_candidate": 0.99,
+  "shots_per_binding": 98304,
+  "scope": "Verified bounded-pixel realizations of archived clean/attack PCA bindings. Expected-label confirmation belongs to the original hardware execution window. Interior point is certified, not newly queried. Pixel and PCA distances differ. Reconstructed PCA checked against all 1000 archived coordinates.",
+  "task_test_index": 1088
+}

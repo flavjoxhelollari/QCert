@@ -1,0 +1,119 @@
+{
+  "related_comparison_original_cells": [
+    [
+      "Work",
+      "Perturbation domain",
+      "Finite-shot guarantee",
+      "Explicit transfer",
+      "Real hardware",
+      "Main certified object",
+      "Upper endpoint"
+    ],
+    [
+      "Weber \\emph{et al.}~\\cite{weber2021optimal}",
+      "quantum state",
+      "yes",
+      "not a focus",
+      "not a focus",
+      "QHT/fidelity robustness",
+      "not a focus"
+    ],
+    [
+      "Guan--Fang--Ying~\\cite{guan2021verification}",
+      "quantum state/noise",
+      "not a focus",
+      "not a focus",
+      "not a focus",
+      "formal robustness verification",
+      "adversarial search"
+    ],
+    [
+      "VeriQR~\\cite{lin2024veriqr}",
+      "quantum state/noise model",
+      "not a focus",
+      "not a focus",
+      "simulated/configurable noise",
+      "local/global verification",
+      "adversarial search"
+    ],
+    [
+      "Dowling \\emph{et al.}~\\cite{dowling2026adversarial}",
+      "classical input via encoding",
+      "not a focus",
+      "not a focus",
+      "not a focus",
+      "analytic robustness guarantees",
+      "not a focus"
+    ],
+    [
+      "Guan--Huang (KRQA)~\\cite{guan2026krqa}",
+      "quantum state, known readout",
+      "yes",
+      "not a focus",
+      "IBM hardware",
+      "query-access lower certificate",
+      "formal, attack-independent"
+    ],
+    [
+      "\\textbf{This work}",
+      "\\textbf{classical hybrid input}",
+      "\\textbf{yes; adaptive query}",
+      "\\textbf{yes}",
+      "\\textbf{yes}",
+      "\\textbf{sim/device/finite-shot hierarchy}",
+      "\\textbf{confirmed empirical attack}"
+    ]
+  ],
+  "mode_table_original_cells": [
+    [
+      "Family",
+      "Instantiation",
+      "Construction",
+      "Claim scope",
+      "Status"
+    ],
+    [
+      "Simulator reference",
+      "Sim-only",
+      "no transfer term",
+      "noiseless simulator + finite-shot sampling",
+      "formal for simulator"
+    ],
+    [
+      "Offline transfer (multirow group)",
+      "Anchor audit",
+      "Eq.~\\eqref{eq:offline-radius}, $\\Ldelta=0$",
+      "measured anchors/local neighborhood",
+      "diagnostic unless zero drift sensitivity is justified"
+    ],
+    [
+      "",
+      "Safe transfer",
+      "Eq.~\\eqref{eq:offline-radius}, $\\Ldelta\\ge\\Kinput+\\Kdev$",
+      "stated simulator/deployed Lipschitz class",
+      "formal, conservative"
+    ],
+    [
+      "",
+      "Structured transfer",
+      "Eq.~\\eqref{eq:offline-radius}, $\\Ldelta=\\norm{A-I}\\Kinput$",
+      "declared affine structured model",
+      "formal for declared model"
+    ],
+    [
+      "",
+      "Model-direct",
+      "Eq.~\\eqref{eq:direct-radius}",
+      "declared affine structured model",
+      "formal for declared model"
+    ],
+    [
+      "Online deployed",
+      "Online",
+      "Eqs.~\\eqref{eq:online-radius}--\\eqref{eq:online-radius-drift}",
+      "deployed map + shot events; temporal model",
+      "formal under stated assumptions"
+    ]
+  ],
+  "all_cell_text_preserved": true
+}

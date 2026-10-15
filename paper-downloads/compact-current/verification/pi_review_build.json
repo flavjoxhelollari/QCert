@@ -1,0 +1,8 @@
+{
+  "command": "bash build.sh pi_review.tex",
+  "exit_code": 0,
+  "pages": 41,
+  "overfull_boxes": 0,
+  "type3_fonts": 0,
+  "unresolved_references": 0
+}

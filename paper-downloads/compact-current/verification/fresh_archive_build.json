@@ -1,0 +1,7 @@
+{
+  "zip_extracted_and_built": true,
+  "pages": 41,
+  "page_text_matches_visually_inspected_pdf": true,
+  "build_command": "bash build.sh",
+  "build_exit_code": 0
+}

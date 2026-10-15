@@ -1,0 +1,13 @@
+{
+  "inline_equation_labels_restored": [
+    "eq:pairwise",
+    "eq:drift-assumption",
+    "eq:structured",
+    "eq:deploy-factor",
+    "eq:temporal-drift",
+    "eq:correlation-control-margin",
+    "eq:confirmed-attack"
+  ],
+  "all_results_proofs_and_tables_retained": true,
+  "no_new_hardware": true
+}
