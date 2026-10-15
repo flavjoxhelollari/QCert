@@ -1,0 +1,48 @@
+{
+  "preservation": {
+    "unchanged_table_blocks": 10,
+    "abstract_and_introduction_unchanged": true,
+    "conclusion_prose_preserved_except_outward_rounded_brackets": true,
+    "original_section_subsection_order_preserved": true,
+    "original_labels_preserved": true
+  },
+  "outward_rounding": {
+    "mnist": [
+      0.0467,
+      0.99
+    ],
+    "fashion": [
+      0.0616,
+      0.8044
+    ]
+  },
+  "old_zero_radius_counterexample": {
+    "shots_each": 1,
+    "class0_probability": 0.55,
+    "same_input_disagreement": 0.495,
+    "claimed_budget": 0.05
+  },
+  "corrected_same_input_exact_checks": {
+    "cases": 28,
+    "maximum_joint_error": 5.559621238603141e-07
+  },
+  "direct_model_edge_case": {
+    "raw_margin": 0.1,
+    "shot_pad": 0.2,
+    "noise_adjusted_numerator": -0.1,
+    "propagated_head_coefficient": 0.0,
+    "bound_decision": "abstain, not an infinite-radius certificate"
+  },
+  "quantum_sensitivity_sanity_checks": {
+    "mixed_product_cases": 100,
+    "max_distance_over_product_bound": 0.8817150076316953,
+    "ghz_distance": 0.00019999999866666664,
+    "product_bound_inapplicable": 0.0001,
+    "general_bound": 0.0002
+  },
+  "correlation_control_normalization": {
+    "general_radius": 0.10933466539753062,
+    "product_radius": 0.21866933079506123,
+    "true_radius": 0.11000066678669529
+  }
+}
