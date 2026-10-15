@@ -1,0 +1,20 @@
+Across the four tasks, all-point simulator ACR is $1.63$--$3.14\times$
+the online ACR. We emphasize this effect size: the constructions
+charge different margins and finite-shot penalties, and their
+ordering need not hold universally when reference labels or
+correctness masks differ.
+For the prespecified simulator--online family, all ten paired seed
+differences have the same sign in every task. The paired sign-flip
+test uses the null that the joint distribution of seed-level
+differences is invariant under independent sign reversals;
+independent differences symmetric about zero are sufficient.
+Independently trained seeds on a fixed data split define the
+replication unit; their independence alone does not establish
+symmetry. With ten nonzero differences, the smallest attainable
+two-sided exact value is $2/2^{10}=0.001953125$, attained here
+on every task. The reported value is $0.00195$ per task and
+$p_{\mathrm{Holm}}=0.0078$ across the four-task family under that null.
+For online--audit ACR, Holm-adjusted values are 0.0078 (Fashion P/C),
+0.109 (Fashion Sn/AB), 0.0078 (MNIST $\{3,5,8\}$), and 0.043
+(MNIST 3v8). Thus the online--audit separation is not universal
+across tasks.

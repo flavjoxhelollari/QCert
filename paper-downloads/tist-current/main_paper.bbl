@@ -1,0 +1,327 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{25}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Berberich et~al\mbox{.}(2024)]%
+        {berberich2024training}
+\bibfield{author}{\bibinfo{person}{J. Berberich}, \bibinfo{person}{D. Fink},
+  \bibinfo{person}{D. Pranji{\'c}}, \bibinfo{person}{C. Tutschku}, {and}
+  \bibinfo{person}{C. Holm}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{Training robust and generalizable quantum models}}.
+\newblock \bibinfo{howpublished}{Physical Review Research, vol. 6, p. 043326}.
+\newblock
+
+
+\bibitem[Biamonte et~al\mbox{.}(2017)]%
+        {biamonte2017quantum}
+\bibfield{author}{\bibinfo{person}{J. Biamonte}, \bibinfo{person}{P. Wittek},
+  \bibinfo{person}{N. Pancotti}, \bibinfo{person}{P. Rebentrost},
+  \bibinfo{person}{N. Wiebe}, {and} \bibinfo{person}{S. Lloyd}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \bibinfo{title}{{Quantum machine learning}}.
+\newblock \bibinfo{howpublished}{Nature, vol. 549, pp. 195--202}.
+\newblock
+
+
+\bibitem[Cerezo et~al\mbox{.}(2021)]%
+        {cerezo2021variational}
+\bibfield{author}{\bibinfo{person}{M. Cerezo}, \bibinfo{person}{A. Arrasmith},
+  \bibinfo{person}{R. Babbush}, \bibinfo{person}{S.~C. Benjamin},
+  \bibinfo{person}{S. Endo}, \bibinfo{person}{K. Fujii}, \bibinfo{person}{J.~R.
+  McClean}, \bibinfo{person}{K. Mitarai}, \bibinfo{person}{X. Yuan},
+  \bibinfo{person}{L. Cincio}, {and} \bibinfo{person}{P.~J. Coles}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{{Variational quantum algorithms}}.
+\newblock \bibinfo{howpublished}{Nature Reviews Physics, vol. 3, pp. 625--644}.
+\newblock
+
+
+\bibitem[Cohen et~al\mbox{.}(2019)]%
+        {cohen2019certified}
+\bibfield{author}{\bibinfo{person}{J.~M. Cohen}, \bibinfo{person}{E.
+  Rosenfeld}, {and} \bibinfo{person}{J.~Z. Kolter}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \bibinfo{title}{{Certified adversarial robustness via randomized
+  smoothing}}.
+\newblock \bibinfo{howpublished}{in Proceedings of the 36th International
+  Conference on Machine Learning, ser. Proceedings of Machine Learning
+  Research, vol. 97, pp. 1310--1320}.
+\newblock
+
+
+\bibitem[Croce and Hein(2020)]%
+        {croce2020reliable}
+\bibfield{author}{\bibinfo{person}{Francesco Croce} {and}
+  \bibinfo{person}{Matthias Hein}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Reliable Evaluation of Adversarial Robustness with
+  an Ensemble of Diverse Parameter-free Attacks}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 37th International Conference on
+  Machine Learning}} \emph{(\bibinfo{series}{Proceedings of Machine Learning
+  Research}, Vol.~\bibinfo{volume}{119})}. \bibinfo{pages}{2206--2216}.
+\newblock
+\urldef\tempurl%
+\url{https://proceedings.mlr.press/v119/croce20b.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Dowling et~al\mbox{.}(2026)]%
+        {dowling2026adversarial}
+\bibfield{author}{\bibinfo{person}{N. Dowling}, \bibinfo{person}{M.~T. West},
+  \bibinfo{person}{A. Southwell}, \bibinfo{person}{A.~C. Nakhl},
+  \bibinfo{person}{M. Sevior}, \bibinfo{person}{M. Usman}, {and}
+  \bibinfo{person}{K. Modi}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{Adversarial robustness guarantees for quantum
+  classifiers}}.
+\newblock \bibinfo{howpublished}{npj Quantum Information, vol. 12, p. 16}.
+\newblock
+
+
+\bibitem[Du et~al\mbox{.}(2021)]%
+        {du2021noise}
+\bibfield{author}{\bibinfo{person}{Y. Du}, \bibinfo{person}{M.-H. Hsieh},
+  \bibinfo{person}{T. Liu}, \bibinfo{person}{D. Tao}, {and} \bibinfo{person}{N.
+  Liu}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{{Quantum noise protects quantum classifiers against
+  adversaries}}.
+\newblock \bibinfo{howpublished}{Physical Review Research, vol. 3, p. 023153}.
+\newblock
+
+
+\bibitem[Goodfellow et~al\mbox{.}(2015)]%
+        {goodfellow2015explaining}
+\bibfield{author}{\bibinfo{person}{I.~J. Goodfellow}, \bibinfo{person}{J.
+  Shlens}, {and} \bibinfo{person}{C. Szegedy}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \bibinfo{title}{{Explaining and harnessing adversarial examples}}.
+\newblock \bibinfo{howpublished}{in International Conference on Learning
+  Representations (ICLR)}.
+\newblock
+
+
+\bibitem[Guan et~al\mbox{.}(2021)]%
+        {guan2021verification}
+\bibfield{author}{\bibinfo{person}{J. Guan}, \bibinfo{person}{W. Fang}, {and}
+  \bibinfo{person}{M. Ying}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{{Robustness verification of quantum classifiers}}.
+\newblock \bibinfo{howpublished}{in Computer Aided Verification (CAV 2021),
+  ser. Lecture Notes in Computer Science, vol. 12759. Springer, pp. 151--174}.
+\newblock
+
+
+\bibitem[Guan and Huang(2026)]%
+        {guan2026krqa}
+\bibfield{author}{\bibinfo{person}{J. Guan} {and} \bibinfo{person}{M. Huang}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{Certifying adversarial robustness of quantum
+  classifiers under known-readout query access}}.
+\newblock \bibinfo{howpublished}{in Proceedings of the 2026 ACM SIGSAC
+  Conference on Computer and Communications Security (CCS), 2026, accepted
+  paper; arXiv:2609.11637}.
+\newblock
+
+
+\bibitem[Hein and Andriushchenko(2017)]%
+        {hein2017formal}
+\bibfield{author}{\bibinfo{person}{M. Hein} {and} \bibinfo{person}{M.
+  Andriushchenko}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \bibinfo{title}{{Formal guarantees on the robustness of a classifier
+  against adversarial manipulation}}.
+\newblock \bibinfo{howpublished}{in Advances in Neural Information Processing
+  Systems, vol. 30, pp. 2266--2276}.
+\newblock
+
+
+\bibitem[Hoeffding(1963)]%
+        {hoeffding1963probability}
+\bibfield{author}{\bibinfo{person}{W. Hoeffding}.}
+  \bibinfo{year}{1963}\natexlab{}.
+\newblock \bibinfo{title}{{Probability inequalities for sums of bounded random
+  variables}}.
+\newblock \bibinfo{howpublished}{Journal of the American Statistical
+  Association, vol. 58, no. 301, pp. 13--30}.
+\newblock
+
+
+\bibitem[Huang et~al\mbox{.}(2023)]%
+        {huang2023certified}
+\bibfield{author}{\bibinfo{person}{J.-C. Huang}, \bibinfo{person}{Y.-L. Tsai},
+  \bibinfo{person}{C.-H.~H. Yang}, \bibinfo{person}{C.-F. Su},
+  \bibinfo{person}{C.-M. Yu}, \bibinfo{person}{P.-Y. Chen}, {and}
+  \bibinfo{person}{S.-Y. Kuo}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{{Certified robustness of quantum classifiers against
+  adversarial examples through quantum noise}}.
+\newblock \bibinfo{howpublished}{in 2023 IEEE International Conference on
+  Acoustics, Speech and Signal Processing (ICASSP), pp. 1--5}.
+\newblock
+
+
+\bibitem[LaRose and Coyle(2020)]%
+        {larose2020robust}
+\bibfield{author}{\bibinfo{person}{R. LaRose} {and} \bibinfo{person}{B.
+  Coyle}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \bibinfo{title}{{Robust data encodings for quantum classifiers}}.
+\newblock \bibinfo{howpublished}{Physical Review A, vol. 102, p. 032420}.
+\newblock
+
+
+\bibitem[Lin et~al\mbox{.}(2024)]%
+        {lin2024veriqr}
+\bibfield{author}{\bibinfo{person}{Y. Lin}, \bibinfo{person}{J. Guan},
+  \bibinfo{person}{W. Fang}, \bibinfo{person}{M. Ying}, {and}
+  \bibinfo{person}{Z. Su}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{VeriQR: A robustness verification tool for quantum
+  machine learning models}}.
+\newblock \bibinfo{howpublished}{in Formal Methods -- FM 2024, ser. Lecture
+  Notes in Computer Science, vol. 14933. Springer, pp. 403--421}.
+\newblock
+
+
+\bibitem[Liu and Wittek(2020)]%
+        {liu2020vulnerability}
+\bibfield{author}{\bibinfo{person}{N. Liu} {and} \bibinfo{person}{P. Wittek}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \bibinfo{title}{{Vulnerability of quantum classification to
+  adversarial perturbations}}.
+\newblock \bibinfo{howpublished}{Physical Review A, vol. 101, no. 6, p.
+  062331}.
+\newblock
+
+
+\bibitem[Lu et~al\mbox{.}(2020)]%
+        {lu2020quantum}
+\bibfield{author}{\bibinfo{person}{S. Lu}, \bibinfo{person}{L.-M. Duan}, {and}
+  \bibinfo{person}{D.-L. Deng}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \bibinfo{title}{{Quantum adversarial machine learning}}.
+\newblock \bibinfo{howpublished}{Physical Review Research, vol. 2, p. 033212}.
+\newblock
+
+
+\bibitem[Madry et~al\mbox{.}(2018)]%
+        {madry2018towards}
+\bibfield{author}{\bibinfo{person}{A. Madry}, \bibinfo{person}{A. Makelov},
+  \bibinfo{person}{L. Schmidt}, \bibinfo{person}{D. Tsipras}, {and}
+  \bibinfo{person}{A. Vladu}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \bibinfo{title}{{Towards deep learning models resistant to
+  adversarial attacks}}.
+\newblock \bibinfo{howpublished}{in International Conference on Learning
+  Representations (ICLR)}.
+\newblock
+
+
+\bibitem[Nielsen and Chuang(2010)]%
+        {nielsen2010quantum}
+\bibfield{author}{\bibinfo{person}{M.~A. Nielsen} {and} \bibinfo{person}{I.~L.
+  Chuang}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \bibinfo{title}{{Quantum Computation and Quantum Information: 10th
+  Anniversary Edition}}.
+\newblock \bibinfo{howpublished}{Cambridge University Press}.
+\newblock
+
+
+\bibitem[Preskill(2018)]%
+        {preskill2018nisq}
+\bibfield{author}{\bibinfo{person}{J. Preskill}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \bibinfo{title}{{Quantum computing in the NISQ era and beyond}}.
+\newblock \bibinfo{howpublished}{Quantum, vol. 2, p. 79}.
+\newblock
+
+
+\bibitem[Tsuzuku et~al\mbox{.}(2018)]%
+        {tsuzuku2018lipschitz}
+\bibfield{author}{\bibinfo{person}{Y. Tsuzuku}, \bibinfo{person}{I. Sato},
+  {and} \bibinfo{person}{M. Sugiyama}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \bibinfo{title}{{Lipschitz-margin training: Scalable certification of
+  perturbation invariance for deep neural networks}}.
+\newblock \bibinfo{howpublished}{in Advances in Neural Information Processing
+  Systems, vol. 31}.
+\newblock
+
+
+\bibitem[Weber et~al\mbox{.}(2021)]%
+        {weber2021optimal}
+\bibfield{author}{\bibinfo{person}{M. Weber}, \bibinfo{person}{N. Liu},
+  \bibinfo{person}{B. Li}, \bibinfo{person}{C. Zhang}, {and}
+  \bibinfo{person}{Z. Zhao}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{{Optimal provable robustness of quantum
+  classification via quantum hypothesis testing}}.
+\newblock \bibinfo{howpublished}{npj Quantum Information, vol. 7, p. 76}.
+\newblock
+
+
+\bibitem[West et~al\mbox{.}(2023)]%
+        {west2023benchmark}
+\bibfield{author}{\bibinfo{person}{M.~T. West}, \bibinfo{person}{S.~M. Erfani},
+  \bibinfo{person}{C. Leckie}, \bibinfo{person}{M. Sevior},
+  \bibinfo{person}{L.~C.~L. Hollenberg}, {and} \bibinfo{person}{M. Usman}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{{Benchmarking adversarially robust quantum machine
+  learning at scale}}.
+\newblock \bibinfo{howpublished}{Physical Review Research, vol. 5, p. 023186}.
+\newblock
+
+
+\bibitem[Wong and Kolter(2018)]%
+        {wong2018provable}
+\bibfield{author}{\bibinfo{person}{E. Wong} {and} \bibinfo{person}{J.~Z.
+  Kolter}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \bibinfo{title}{{Provable defenses against adversarial examples via
+  the convex outer adversarial polytope}}.
+\newblock \bibinfo{howpublished}{in Proceedings of the 35th International
+  Conference on Machine Learning, ser. Proceedings of Machine Learning
+  Research, vol. 80, pp. 5286--5295}.
+\newblock
+
+
+\bibitem[Zhang et~al\mbox{.}(2018)]%
+        {zhang2018efficient}
+\bibfield{author}{\bibinfo{person}{H. Zhang}, \bibinfo{person}{T.-W. Weng},
+  \bibinfo{person}{P.-Y. Chen}, \bibinfo{person}{C.-J. Hsieh}, {and}
+  \bibinfo{person}{L. Daniel}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \bibinfo{title}{{Efficient neural network robustness certification
+  with general activation functions}}.
+\newblock \bibinfo{howpublished}{in Advances in Neural Information Processing
+  Systems, vol. 31}.
+\newblock
+
+
+\end{thebibliography}

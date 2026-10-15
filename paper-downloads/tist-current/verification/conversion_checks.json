@@ -1,0 +1,11 @@
+{
+  "source_body_preserved_except_statistics_and_formatting": true,
+  "abstract_unchanged": true,
+  "all_labels_and_section_order_preserved": true,
+  "table_blocks_preserved": 10,
+  "figure_descriptions_added": 20,
+  "signflip_minimum": 0.001953125,
+  "four_task_holm_value": 0.0078125,
+  "signflip_null": "joint invariance under independent seed-level sign reversals; independent symmetric differences suffice",
+  "stats_reference_sha256": "7f19871ef39dbd7050f0f9b4d7e3f5790ef1e2ce52875f331fa2ed1d7a11ae3c"
+}

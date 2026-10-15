@@ -1,0 +1,495 @@
+--- uploaded_main_paper.tex
++++ main_paper.tex
+@@ -1,11 +1,16 @@
+-\documentclass[10pt,conference]{IEEEtran}
++\documentclass[manuscript,10pt,screen,nonacm]{acmart}
++% ACM TIST author manuscript. Publisher-assigned metadata remain unset.
++\acmJournal{TIST}
++\setcopyright{none}
++\settopmatter{printacmref=false}
++\citestyle{acmnumeric}
+ 
+-\IEEEoverridecommandlockouts
+-\usepackage{cite}
+-\usepackage{amsmath,amssymb,amsfonts}
++
++
++\usepackage{amsmath}
+ \usepackage{booktabs}
+ \usepackage{graphicx}
+-\usepackage[caption=false,font=footnotesize]{subfig}
++\usepackage{subfig}
+ \usepackage{placeins}
+ \usepackage{multirow}
+ \usepackage{url}
+@@ -15,8 +20,13 @@
+ \usepackage{algpseudocode}
+ \usepackage{xcolor}
+ \usepackage{soul}
+-\usepackage[hidelinks]{hyperref}
++\hypersetup{hidelinks}
++% Clean by default; the optional PI-review wrapper restores yellow headings.
++\ifdefined\QCertPIReview
+ \DeclareRobustCommand{\PIheading}[1]{\texorpdfstring{\hl{#1}}{#1}}
++\else
++\DeclareRobustCommand{\PIheading}[1]{#1}
++\fi
+ 
+ \newtheorem{theorem}{Theorem}
+ \newtheorem{proposition}{Proposition}
+@@ -59,29 +69,24 @@
+ 
+ \title{Transfer-Aware Certified Robustness for Hybrid Quantum--Classical Machine Learning}
+ 
+-\author{
+-\IEEEauthorblockN{
+-Flavjo Xhelollari\IEEEauthorrefmark{1},
+-Tao Li\IEEEauthorrefmark{2},
+-Juntao Chen\IEEEauthorrefmark{1}}
+-\IEEEauthorblockA{
+-\IEEEauthorrefmark{1}Department of Computer and Information Sciences,
+-Fordham University, New York, NY, USA\\
+-Email: \{fx1,jchen504\}@fordham.edu}
+-\IEEEauthorblockA{
+-\IEEEauthorrefmark{2}Department of Systems Engineering,
+-City University of Hong Kong, Hong Kong SAR, China\\
+-Email: li.tao@city.edu.hk}}
+-
+-\maketitle
++\author{Flavjo Xhelollari}
++\affiliation{\department{Department of Computer and Information Sciences}\institution{Fordham University}\city{New York}\state{NY}\country{USA}}
++\email{fx1@fordham.edu}
++\author{Tao Li}
++\affiliation{\department{Department of Systems Engineering}\institution{City University of Hong Kong}\city{Hong Kong SAR}\country{China}}
++\email{li.tao@city.edu.hk}
++\author{Juntao Chen}
++\affiliation{\department{Department of Computer and Information Sciences}\institution{Fordham University}\city{New York}\state{NY}\country{USA}}
++\email{jchen504@fordham.edu}
++\renewcommand{\shortauthors}{Xhelollari, Li, and Chen}
+ 
+ \begin{abstract}
+ Certified robustness guarantees for quantum machine learning are usually computed on an ideal simulator, but deployed models run on noisy hardware with a finite number of measurement shots, so a simulator certificate need not hold for the classifier that actually runs. We study when such guarantees transfer to real devices. We distinguish four certified objects---the ideal simulator, its finite-shot sampler, the device's expected behavior, and its finite-shot output---and give two routes: an offline route that measures simulator-to-device differences at calibration points, and an online route that certifies each prediction from the hardware measurements already used to make it. The online certificate needs no fitted noise model: its sensitivity follows from circuit structure under explicit input-independence and stationarity assumptions, and it remains valid when the perturbation is chosen after the clean output is observed. In simulation, ignoring the deployment gap overstates certified radii by up to threefold. On IBM Marrakesh, none of 104 stress queries at hardware-derived radii changed label, statistically confirmed adversarial examples at boundary-seeking selected points quantify certificate conservatism at roughly an order of magnitude, and repeated measurements one week apart revealed no statistically detectable pairwise-margin drift on the six replayed points. A shared-readout margin refinement increases general-state online ACR by 8.3\% on MNIST and 4.9\% on Fashion using the same hardware observations. Noise-model simulations of two further IBM processors show the same pattern.
+ \end{abstract}
+ 
+-\begin{IEEEkeywords}
+-quantum machine learning, certified robustness, adversarial examples, NISQ hardware, sim-to-real transfer, finite-shot measurement
+-\end{IEEEkeywords}
++\keywords{quantum machine learning, certified robustness, adversarial examples, NISQ hardware, sim-to-real transfer, finite-shot measurement}
++
++\maketitle
+ 
+ \section{Introduction}
+ Near-term quantum machine learning (QML) systems are hybrid: a classical front end transforms an input, a quantum circuit embeds the resulting features into a state, a parameterized circuit processes the state, measurement returns expectation estimates, and a classical head produces a label~\cite{preskill2018nisq,biamonte2017quantum,cerezo2021variational}. Robustness should therefore be stated for the function that is actually executed. Empirical attacks such as FGSM and PGD search for counterexamples~\cite{goodfellow2015explaining,madry2018towards}; certified robustness instead proves label invariance over an admissible perturbation set~\cite{hein2017formal,wong2018provable,zhang2018efficient,tsuzuku2018lipschitz,cohen2019certified}.
+@@ -116,7 +121,7 @@
+ 
+ The closest measurement-access formulation is Guan and Huang's known-readout query-access (KRQA) framework~\cite{guan2026krqa}. KRQA assumes a known readout and finite-shot query access to a quantum classifier and produces both a lower robustness certificate and an attack-independent upper certificate, including an IBM hardware demonstration. Its perturbation object and access model differ from ours: KRQA certifies perturbations of quantum states through a known readout, whereas we certify \emph{classical-input perturbations propagated through a hybrid classical--quantum pipeline} and make simulator-to-device transfer an explicit part of the problem. Our expected-device upper endpoints are empirical counterexamples, not formal attack-independent upper certificates.
+ 
+-\begin{table*}[t]
++\begin{table}[t]
+ \centering
+ \caption{Positioning against closely related certified-robustness and verification work. ``Transfer'' denotes an explicit simulator-to-physical-device mismatch rather than noise already included in a declared model.}
+ \label{tab:related-comparison}
+@@ -136,7 +141,7 @@
+ \bottomrule
+ \end{tabular}%
+ }
+-\end{table*}
++\end{table}
+ 
+ The distinction summarized in Table~\ref{tab:related-comparison} is therefore not simply ``query access versus white box.'' It is which prediction object is being certified and how the gap between an analyzed simulator, an expected physical implementation, and a finite-shot observation enters the guarantee.
+ 
+@@ -233,7 +238,7 @@
+ \label{sec:scope}
+ The six reported instantiations belong to three conceptual families: a simulator-reference baseline, an offline transfer family, and the online deployed certificate that is the main deployment construction. Table~\ref{tab:modes} keeps the individual instantiations explicit because they differ in assumptions and claim scope. ``Formal'' means formal under the stated mathematical model or assumption; it is not a backend-universal statement.
+ 
+-\begin{table*}[!ht]
++\begin{table}[!ht]
+ \centering
+ \caption{Three certification families and their concrete instantiations. Offline variants differ only in how simulator-to-device discrepancy is charged; the online family anchors the guarantee at the clean device query.}
+ \label{tab:modes}
+@@ -255,7 +260,7 @@
+ \bottomrule
+ \end{tabular}%
+ }
+-\end{table*}
++\end{table}
+ 
+ \paragraph*{Relation to Lipschitz-margin certification.}
+ All radii derived below have the familiar form ``pairwise margin divided by pairwise sensitivity,'' as in classical Lipschitz-margin certificates~\cite{hein2017formal,tsuzuku2018lipschitz}. The new issue is the provenance and semantics of the sensitivity term. The deployed quantum map is unknown and is not differentiated or fitted; a valid constant is instead obtained from local input rotations followed by input-independent CPTP processing. The guarantee must also account for a random clean label and a perturbed query selected adaptively from the clean observation.
+@@ -289,12 +294,13 @@
+ 
+ % TODO 4 - Too heavy on the math symbols - recheck VeriHYQ figure
+ 
+-\begin{figure*}[t]
++\begin{figure}[t]
+     \centering
+     \includegraphics[width=0.99\textwidth]{figures/overviewQCERT.pdf}
+     \caption{Overview of the transfer-aware certification framework. A single trained hybrid pipeline induces different certified objects depending on where the reference margin is obtained and which transfer assumptions are charged. Offline modes start from simulator margins and require an explicit transfer model; the online mode starts from the clean device query. The encoder-sensitivity box depicts the training-level product-$R_y$ instantiation; Lemmas~\ref{lem:encoder-product}--\ref{lem:encoder-general} apply to any fixed local Pauli axis, including the audited parameterized $R_z$ form on hardware. Colors in this schematic encode workflow roles rather than the quantitative-series palette used in later plots.}
+     \label{fig:overview}
+-\end{figure*}
++\Description{The fixed hybrid pipeline yields ideal and finite-shot simulator outputs and expected and finite-shot device outputs. Offline and online paths use different reference measurements and assumptions.}
++\end{figure}
+ 
+ \section{Certification Framework}
+ \label{sec:method}
+@@ -519,7 +525,7 @@
+ 
+ 
+ 
+-\begin{proposition}[Online device-measured certificate]\label{prop:online}
++\begin{proposition}[Online device-measured certificate]\label{prop:online}\leavevmode\par
+ Let $\widehat z_x$ be the clean device estimate, $y=\argmax_k[W\widehat z_x+b]_k$, and $\widehat m_{yj}(x)=m_{yj}(\widehat z_x)$. Under Assumption~\ref{ass:online}, define
+ \begin{equation}
+ \epsilon^*_{\mathrm{online}}(x)=
+@@ -715,7 +721,7 @@
+ \subsection{\PIheading{Main certificate hierarchy}}
+ Table~\ref{tab:main} reports the primary correctness-inclusive ACR from Eq.~\eqref{eq:acr}; all modes use the same number of evaluation points and clean-misclassified points contribute zero. The simulator-only certificate is consistently largest. The declared model-direct certificate remains close to the simulator, while the online device-measured certificate retains a smaller but nonzero deployment-time radius. The anchor audit is more conservative, and safe/noise-aware propagated transfer balls are zero or nearly zero in this setting.
+ 
+-\begin{table*}[t]
++\begin{table}[t]
+ \centering
+ \caption{Main structured-calibrated results with boundary anchors: mean\,$\pm$\,half-width of the 95\% seed $t$-interval over ten seeds. ACR uses Eq.~\eqref{eq:acr}: the denominator is the full certification set and a clean-misclassified point contributes radius zero. \textbf{Bold}: largest deployment-aware certificate (online exceeds anchor audit on every task). \underline{Underlined}: tightest seed interval in the row.}
+ \label{tab:main}
+@@ -731,28 +737,49 @@
+ MNIST 3v8 & .958 & .958 & .1363\,$\pm$\,.0276 & .1297\,$\pm$\,.0268 & \underline{\textbf{.0768\,$\pm$\,.0200}} & .0616\,$\pm$\,.0243 \\
+ \bottomrule
+ \end{tabular}
+-\end{table*}
++\end{table}
+ 
+-Across the four tasks, all-point simulator ACR is $1.63$--$3.14\times$ the online ACR. For the prespecified simulator--online family, all ten paired seed differences have the same sign in every task; the two-sided exact sign-flip value is $0.00195$ per task and $p_{\mathrm{Holm}}=0.0078$ across the four-task family. For online--audit ACR, Holm-adjusted values are 0.0078 (Fashion P/C), 0.109 (Fashion Sn/AB), 0.0078 (MNIST \{3,5,8\}), and 0.043 (MNIST 3v8). Thus the online--audit separation is not universal across tasks.
++Across the four tasks, all-point simulator ACR is $1.63$--$3.14\times$
++the online ACR. We emphasize this effect size: the constructions
++charge different margins and finite-shot penalties, and their
++ordering need not hold universally when reference labels or
++correctness masks differ.
++For the prespecified simulator--online family, all ten paired seed
++differences have the same sign in every task. The paired sign-flip
++test uses the null that the joint distribution of seed-level
++differences is invariant under independent sign reversals;
++independent differences symmetric about zero are sufficient.
++Independently trained seeds on a fixed data split define the
++replication unit; their independence alone does not establish
++symmetry. With ten nonzero differences, the smallest attainable
++two-sided exact value is $2/2^{10}=0.001953125$, attained here
++on every task. The reported value is $0.00195$ per task and
++$p_{\mathrm{Holm}}=0.0078$ across the four-task family under that null.
++For online--audit ACR, Holm-adjusted values are 0.0078 (Fashion P/C),
++0.109 (Fashion Sn/AB), 0.0078 (MNIST $\{3,5,8\}$), and 0.043
++(MNIST 3v8). Thus the online--audit separation is not universal
++across tasks.
+ 
+-\begin{figure*}[t]
++\begin{figure}[t]
+ \centering
+ \IfFileExists{figures/E1_certified_accuracy_means.pdf}{\includegraphics[width=0.98\textwidth]{figures/E1_certified_accuracy_means.pdf}}{\includegraphics[width=0.98\textwidth]{figures/E1_certified_accuracy_structured_boundary.png}}
+ \caption{Certified accuracy versus PCA-space $\ell_2$ radius for the calibrated structured-device condition with boundary anchors. Certified accuracy already counts clean-misclassified points as failures. The same colour code is used in every figure: blue for the simulator, black for the online device-measured certificate (hollow markers for the conditional product-$K$ companion), orange for the anchor audit, and gray for empirical attacks. Curves are ten-seed means; seed-level intervals and the empirical PGD comparison are shown separately in Fig.~\ref{fig:pgd-vs-online} so that overlapping bands do not hide the ordering. Simulator-only and direct-model curves are optimistic relative to deployment-aware modes; online certification remains non-vacuous while generic propagated transfer balls collapse in most conditions.}
+ \label{fig:main-curves}
+-\end{figure*}
++\Description{Four panels compare certified accuracy versus PCA-space perturbation radius across certificate modes and tasks.}
++\end{figure}
+ 
+-\begin{figure*}[t]
++\begin{figure}[t]
+ \centering
+ \IfFileExists{figures/E2_pgd_vs_online.pdf}{\includegraphics[width=0.98\textwidth]{figures/E2_pgd_vs_online.pdf}}{\fbox{\parbox{0.9\textwidth}{\centering Regenerate with \texttt{scripts/make\_revision\_figures.py}.}}}
+ \caption{Certified versus empirical robustness on the calibrated structured-device target. Online and simulator-only certified accuracy are compared with PGD robust accuracy on the same target at the fixed attack radii (ten-seed means, 95\% seed intervals). PGD values are attack results, not certificate values; the vertical gap between the empirical and certified curves is the conservatism of each certificate.}
+ \label{fig:pgd-vs-online}
+-\end{figure*}
++\Description{Certified accuracy curves and empirical PGD robust-accuracy curves are compared on the calibrated structured target with seed-level intervals.}
++\end{figure}
+ 
+ \subsection{Empirical stress tests at the certified radius}
+ Table~\ref{tab:validation} reports implementation/stress diagnostics, not additional proofs. For the online mode, the finite-shot attacked query is executed on the actual simulated device target (Aer or the structured sampler). The exact-model ``all probes'' check requires the PGD candidate and all eight random sphere probes to preserve the reference label for that point. For model-direct, exact checks are assumption-matched only to the declared structured model. Because the same trained model and data point generate multiple probes, the 6000 records are not treated as independent statistical replications.
+ 
+-\begin{table*}[t]
++\begin{table}[t]
+ \centering
+ \caption{Selected E2 stress diagnostics. A ``record'' is a sampled \emph{positive-radius} E1 point evaluated at $0.999\epsilon^*(x)$; the exact all-probe field summarizes one PGD candidate plus eight random sphere probes, while the finite-shot field evaluates the PGD candidate. Counts are descriptive and clustered by task/seed; they are not binomial trials.}
+ \label{tab:validation}
+@@ -768,29 +795,31 @@
+ Noise-aware ball & declared-model exact all-probe changes & 0/14 & 0/13 \\
+ \bottomrule
+ \end{tabular}
+-\end{table*}
++\end{table}
+ For online and model-direct, no task--seed cell contains a violation (0/40 cells per device), but cells and point-level records are not independent replications. We therefore report no point-level Clopper--Pearson confidence claim. The zero counts are useful as implementation consistency checks inside the certified region, but they do not demonstrate tightness and they do not empirically verify stationarity/model assumptions. Tightness is assessed separately by the pre-specified beyond-boundary hardware positive control in Sec.~\ref{sec:hardware}.
+ 
+ \subsection{Where analytical tightness comes from}
+ Figure~\ref{fig:ablation} isolates the analytical tightenings using conditional simulator radius $\cACR$ among clean-correct points. This conditional metric is appropriate here because all four formulations use the same underlying predictions; the plot is intended to isolate radius geometry rather than accuracy. For $q=4$, replacing $L_{\mathrm{enc}}^{\mathrm{gen}}$ by the product-$R_y$ bound gives the deterministic $\sqrt q=2$ sensitivity improvement before clipping. Pairwise head coefficients satisfy $c_{yj}\le2L_g$ deterministically and add task-dependent gains. We therefore report effect magnitudes only, without significance tests on these guaranteed inequalities.
+ 
+-\begin{figure*}[t]
++\begin{figure}[t]
+ \centering
+ \IfFileExists{figures/E7_tightening_bars.pdf}{\includegraphics[width=0.80\textwidth]{figures/E7_tightening_bars.pdf}}{\includegraphics[width=0.58\textwidth]{figures/E7_tightening_formulations.png}}
+ \caption{Conditional simulator radius ($\cACR$, clean-correct points) under four analytical formulations. The product-state local-rotation bound provides the dominant geometric tightening, while pairwise head coefficients add task-dependent improvement. Bars are ten-seed means with 95\% seed intervals; labels above the darkest bar give the gain of the product-encoder/pairwise formulation over the baseline general-encoder/per-logit formulation.}
+ \label{fig:ablation}
+-\end{figure*}
++\Description{Bars compare conditional certified radii under general or product-state encoding bounds and per-logit or pairwise head bounds.}
++\end{figure}
+ 
+ \subsection{Shot budget and encoder scale}
+ Finite-shot uncertainty is a first-order bottleneck. Figure~\ref{fig:shots} shows conditional deployment-aware radius as the query budget increases from 256 to 32768 shots; the curves isolate certificate size among clean-correct points. Both online and anchor-audit radii increase over the measured range, consistent with the $N^{-1/2}$ concentration pad. The correctness-inclusive certified-accuracy curves remain the primary robustness metric.
+ 
+-\begin{figure*}[t]
++\begin{figure}[t]
+ \centering
+ \subfloat[MNIST 3-vs-8.]{\includegraphics[width=0.48\textwidth]{figures/E3_shot_scaling_mnist_3v8.pdf}}\hfill
+ \subfloat[Fashion Sneaker vs Boot.]{\includegraphics[width=0.48\textwidth]{figures/E3_shot_scaling_fashion_sn_ab.pdf}}
+ \caption{Finite-shot scaling on the calibrated structured-device condition with boundary anchors. The vertical axis is conditional ACR ($\cACR$) among clean-correct points; curves show ten-seed means with seed-level 95\% intervals.}
+ \label{fig:shots}
+-\end{figure*}
++\Description{Two task panels show conditional certified radius versus the number of measurement shots for online and anchor-audit modes.}
++\end{figure}
+ 
+ A separate encoder-scale/shot sweep is retained in the appendix. At 4096 shots, online Cert@$0.02$ rises from approximately 0.44 at $\alpha=0.25$ to 0.82--0.84 around $\alpha=1$--$1.25$; at 16384 shots it reaches roughly 0.90--0.91 over a broad range.
+ 
+@@ -802,12 +831,13 @@
+ 
+ For each architecture and seed, 30 points are attacked by PGD/bisection up to a search cap $\epsilon=0.5$. On Fashion Sn/AB, no attack is found within this cap on any sampled point having a positive online certificate, across all six architectures. On MNIST 3-vs-8, attacks on positive-certified points are found only for $(q,L)=(4,2)$ and $(4,4)$: 12/280 and 7/267 eligible points, respectively. Even in those two cases, the smallest observed attack-to-certificate ratios are $7.98\times$ and $9.53\times$, with median ratios $31.9\times$ and $33.3\times$ among found attacks. No positive-certified attack is found within $\epsilon\le0.5$ for the $q\ge6$ MNIST architectures. These attack searches are not proofs of robustness, but they show that the architecture-dependent certificate collapse is substantially larger than the observed change in empirical attackability under the tested budget.
+ 
+-\begin{figure*}[t]
++\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.80\textwidth]{figures/E9_certificate_vs_empirical_attack_radius.pdf}
+ \caption{Architecture-level certifiability versus empirical attack evidence on the calibrated structured-device model. Circles show the median positive online certificate radius for each $(q,L)$ design. Crosses show the median PGD attack radius among positive-certified points for which an attack was found within the search range. Upward triangles at $0.5$ denote architectures for which no attack was found on any sampled positive-certified point up to the search cap $\epsilon=0.5$; they are empirical censoring markers, not formal robustness lower bounds. F and M denote Fashion-MNIST Sneaker-vs-AnkleBoot and MNIST 3-vs-8, respectively.}
+ \label{fig:scaling}
+-\end{figure*}
++\Description{Architecture configurations compare median positive certificates with distances of found attacks; censoring symbols mark unresolved searches at the radius cap.}
++\end{figure}
+ 
+ 
+ 
+@@ -856,7 +886,7 @@
+ The construction illustrates the necessity of the state-class
+ assumption and is not an additional count of hardware violations.
+ 
+-\begin{figure*}[!ht]
++\begin{figure}[!ht]
+ \centering
+ \includegraphics[width=0.75\textwidth]{figures/correlation_balls_and_boundary.pdf}
+ \caption{Controlled pre-encoding correlation test. Left: an orthonormal
+@@ -867,7 +897,8 @@
+ shading marks overstatement by the product formula. These are
+ analytic/simulator controls, not trained-model or hardware results.}
+ \label{fig:correlation-control}
+-\end{figure*}
++\Description{A constructed correlated pre-encoding state makes a misapplied product-state ball cross a known boundary while the general-state ball remains valid. A sweep compares the three radii.}
++\end{figure}
+ 
+ 
+ \section{IBM Marrakesh Hardware Validation}
+@@ -930,7 +961,7 @@
+ Stage~2 stress counts are not reclassified as fresh tests at the
+ enlarged certificate boundaries.
+ 
+-\begin{figure*}[!ht]
++\begin{figure}[!ht]
+ \centering
+ \includegraphics[width=0.75\textwidth]{figures/hardware_scalar_margin_refinement.pdf}
+ \caption{General-state online certificate refinement from the same
+@@ -940,7 +971,8 @@
+ radii are retained. Thin lines connect model-seed ACRs, and diamonds
+ show three-seed means. No additional QPU queries are used.}
+ \label{fig:hardware-margin-refinement}
+-\end{figure*}
++\Description{Paired seed-level ACR values and task means compare vector and shared-shot margin concentration on the same Marrakesh observations.}
++\end{figure}
+ 
+ Alternatively, with the original clean query fixed at 4096 shots,
+ 2444 future shots are analytically sufficient to retain each
+@@ -1017,7 +1049,7 @@
+ distance; its location remains unresolved between the certified lower
+ bound and that endpoint.
+ 
+-\begin{figure*}[!ht]
++\begin{figure}[!ht]
+ \centering
+ \includegraphics[width=0.86\textwidth]{figures/hardware_balls_and_confirmed_attacks.pdf}
+ \caption{Certified neighborhoods, radius brackets, and original Marrakesh
+@@ -1036,7 +1068,8 @@
+ concentration intervals, using a nominal 99\% clean/attack confidence allocation per pre-specified pair under stationarity; this is not selection-conditional or familywise 99\% coverage. Clean intervals are positive and
+ attack intervals are negative. No new QPU queries are used.}
+ \label{fig:hardware-balls}
+-\end{figure*}
++\Description{Rows show two selected hardware examples. Columns show local certified neighborhoods, bounds on nearest boundary distance, and clean and attack margin intervals.}
++\end{figure}
+ 
+ 
+ \subsection{\PIheading{Pixel-space realizations of the archived attacks}}
+@@ -1080,7 +1113,7 @@
+ Expected-label confirmation refers to the original hardware window;
+ the number of confirmed hardware attacks remains two.
+ 
+-\begin{figure*}[!ht]
++\begin{figure}[!ht]
+ \centering
+ \includegraphics[width=0.89\textwidth]{figures/hardware_pixel_running_examples.pdf}
+ \caption{Pixel realizations of two originally confirmed hardware
+@@ -1093,20 +1126,22 @@
+ rather than newly queried, and confirmations refer to the original
+ execution window. Pixel and PCA distances differ.}
+ \label{fig:hardware-pixel-examples}
+-\end{figure*}
++\Description{Two image rows show the clean input, a certified interior point, a bounded-pixel realization of an archived attack and signed pixel changes on a shared scale.}
++\end{figure}
+ 
+ 
+ \subsection{Short-window replay}
+ All six PRE and all six POST clean queries in the final validation batch retain statistically confirmed positive expected-device margins at $\delta=0.01$, and no expected clean label changes across the attack batch. The median PRE--POST feature-space deviation is $0.0204$ and the maximum is $0.0300$. The combined single-coordinate standard error of a PRE--POST difference at 8192 shots is at most about $0.015$, so $\ell_2$ deviations of a few hundredths across four coordinates are what sampling alone produces. We therefore detect no short-window drift beyond finite-shot variability. These values are diagnostic scales for the measured points and window, not a uniform estimate of the $\tau$ required by Corollary~\ref{cor:temporal-drift}; a nonzero operational $\tau$ must be supplied by a separately justified deployment envelope.
+ 
+-\begin{figure*}[!t]
++\begin{figure}[!t]
+ \centering
+ \subfloat[Hardware ACR hierarchy.]{\includegraphics[width=0.49\textwidth]{figures/IBM_final_ACR_hierarchy.pdf}}\hfill
+ \subfloat[Confirmed same-window empirical robustness sandwiches.]{\includegraphics[width=0.49\textwidth]{figures/IBM_confirmed_empirical_sandwich.pdf}}
+ % Generated by scripts/make_ibm_figures.py from results/ibm_marrakesh_20260929.
+ \caption{IBM Marrakesh validation. (a) Correctness-inclusive all-point ACR across the three hardware seeds for the simulator, online general-$K$, conditional online product-$K$, and anchor-audit modes; points are individual seeds and diamonds are three-seed means (hollow: conditional product-$K$). (b) For one pre-specified point per task, the same-window clean query yields a positive lower bound on the expected-device radius $\rdev$ (Corollary~\ref{cor:rdev}), and an independently measured hardware attack is statistically confirmed to cross the expected-device decision boundary. Triangles are diagnostic and do not form a new sandwich: they show the same lower bound recomputed from the one-week replay (Section~\ref{sec:campaign}) at 8{,}192 shots; the Fashion-MNIST circle uses the 98{,}304-shot clean query, so its replay value is lower by construction. The attack endpoints are the statistically confirmed Sep.~29 empirical upper bounds from found counterexamples, not attack-independent formal upper certificates.}
+ \label{fig:hardware-main}
+-\end{figure*}
++\Description{The first panel compares original hardware ACR modes by seed and task. The second compares same-window certified lower bounds with confirmed attack endpoints and separate replay diagnostics.}
++\end{figure}
+ 
+ \subsection{\PIheading{Multi-day replay}}
+ \label{sec:campaign}
+@@ -1141,6 +1176,7 @@
+ \includegraphics[width=\columnwidth]{figures/IBM_replay_drift.pdf}
+ \caption{One-week replay on IBM Marrakesh. Change in each clean and attack margin between the original window (2026-09-29) and the replay (2026-10-06), as a fraction of the simultaneous no-drift band in Eq.~\eqref{eq:replay-band} ($\delta_{\rm replay}=0.01$). All twelve changes lie inside the band (shaded).}
+ \label{fig:replay}
++\Description{Clean and attack margin shifts between execution windows are compared with simultaneous no-drift concentration bands.}
+ \end{figure}
+ 
+ One outcome differs in its statistical status. The MNIST counterexample was originally confirmed with a small margin to spare (upper confidence bound $-0.049$). In the replay its margin moved by $+0.107$, far inside the no-drift band, yet enough that the upper bound at 8{,}192 shots is $+0.058$, so the flip is sampled but not confirmed. We therefore treat the original-window confirmations as statements about that window and note that boundary-adjacent confirmations at this shot budget are fragile to sampling variation. As before, the replay is a diagnostic for the tested points and windows, not a uniform drift constant for Corollary~\ref{cor:temporal-drift}.
+@@ -1213,16 +1249,14 @@
+ The Marrakesh study closes both sides of the hardware validation loop. Stage~2 observes no device-label changes in 104 hardware stress queries generated at the conditional product-$K$ radii; at $q=4$ these radii are twice the primary state-independent general-$K$ certificate. A separate pre-specified, boundary-seeking positive-control study obtains statistically confirmed expected-device adversarial examples on both hardware tasks in the original execution window and yields same-window empirical sandwiches of $0.0467\le\rdev\le0.9900$ on MNIST 3-vs-8 and $0.0616\le\rdev\le0.8044$ on Fashion Sneaker-vs-AnkleBoot under the state-independent general bound. PRE/POST and one-week replays preserve all six expected clean labels, with all reported margin shifts inside the simultaneous finite-shot no-drift band; the original-window MNIST attack confirmation is not statistically reconfirmed at the replay shot budget. These experiments do not eliminate the stated temporal or factorization assumptions; rather, they show how a formal deployment certificate, structured stress testing, replay diagnostics, and statistically confirmed counterexamples can be reported without conflating their claim scopes.
+ 
+ \FloatBarrier
+-\bibliographystyle{IEEEtran}
+-\bibliography{references}
+ 
+-\onecolumn
+-\appendices
++
++\appendix
+ \section{\PIheading{Proofs}}
+ \label{app:proofs}
+ 
+ \subsection{Proof of Lemma~\ref{lem:encoder-product}}
+-Let $\Delta_i=\alpha(u_i-v_i)$ and $V_i=\exp(-i\Delta_iP_i/2)$. By unitary invariance it is enough to bound
++Let $\Delta_i=\alpha(u_i-v_i)$ and $V_i=\exp(-i\Delta_iP_i/2)$. By unitary invariance it is enough to bound\linebreak
+ $D(\bigotimes_i\rho_i,\bigotimes_iV_i\rho_iV_i^\dagger)$. For one qubit,
+ \begin{equation}
+ V_i=\cos(\Delta_i/2)I-i\sin(\Delta_i/2)P_i.
+@@ -1453,7 +1487,7 @@
+ % Before submission, add the exact GPU model, driver version,
+ % and software versions from the original metadata.json.
+ 
+-\begin{figure*}[!ht]
++\begin{figure}[!ht]
+ \centering
+ \includegraphics[width=0.99\textwidth]
+ {figures/cudaq_validation_summary.pdf}
+@@ -1466,7 +1500,8 @@
+ maximum over five repetitions, not confidence intervals.
+ Synthetic labels give $(q,L)$.}
+ \label{fig:cudaq-check}
+-\end{figure*}
++\Description{Implementation differences are compared across frozen models and sequential feature-query timings are summarized with medians and observed ranges.}
++\end{figure}
+ 
+ 
+ \subsection{Parameter-shift gradients and archived attack endpoints}
+@@ -1523,7 +1558,7 @@
+ budget convergence concerns the tested search procedures and does
+ not establish global minimum-distance optimality.
+ 
+-\begin{figure*}[t]
++\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.99\textwidth]{figures/attack_strength_readable_summary.pdf}
+ \caption{Complementary-attack evaluation on the frozen expected
+@@ -1536,7 +1571,8 @@
+ the physical device, and missing CUDA-Q export records preclude
+ claiming complete independent verification.}
+ \label{fig:attack-strength}
+-\end{figure*}
++\Description{Panels show distance shortening relative to PGD and counterexamples found as the complementary attack budget increases.}
++\end{figure}
+ 
+ \subsection{Analytically sufficient future-shot budget}
+ \label{app:shot-budget-refinement}
+@@ -1567,6 +1603,7 @@
+ 40.3\% fewer than the original vector-bound budget. This budget
+ has not been executed as a new reduced-shot hardware experiment.}
+ \label{fig:future-shot-budget}
++\Description{An analytical comparison shows that 2444 future shots suffice to preserve the original positive radii with the clean budget fixed at 4096.}
+ \end{figure}
+ 
+ 
+@@ -1639,7 +1676,7 @@
+ \subsection{Confidence and repeated-query sensitivity}
+ Table~\ref{tab:confidence-sensitivity} reports the general-$K$ hardware sensitivity to the per-certificate confidence level and to a future-query familywise budget. Even at $\conf=0.001$ with $Q=100$ future queries, the all-point online ACR remains nonzero on both tasks.
+ 
+-\begin{table*}[!ht]
++\begin{table}[!ht]
+ \centering
+ \caption{General-$K$ hardware sensitivity to confidence level and repeated-query accounting. $Q=100$ allocates the future-query failure budget across 100 perturbed queries using Eq.~\eqref{eq:repeated-query-pad}. Cert@0.02 is correctness-inclusive.}
+ \label{tab:confidence-sensitivity}
+@@ -1664,7 +1701,7 @@
+ MNIST 3v8 & .001 & 100 & .167 & .0260 & .600 \\
+ \bottomrule
+ \end{tabular}
+-\end{table*}
++\end{table}
+ 
+ \subsection{Architecture-level empirical attack radii}
+ The architecture attack study uses the frozen $q\in\{4,6,8\}$ and $L\in\{2,4\}$ checkpoints. Each architecture/seed attacks 30 points by PGD and seven rounds of radius bisection with a maximum search radius 0.5. The main text reports only attacks on points with positive online certificates; attacks found exclusively on zero-certificate points do not quantify certificate tightness. The resulting censoring pattern is shown in Fig.~\ref{fig:scaling}.
+@@ -1677,28 +1714,32 @@
+ \includegraphics[width=.8\columnwidth]{figures/IBM_replay_margin_stability.pdf}
+ \caption{Short-window Marrakesh replay diagnostic. Values are 99\% lower confidence bounds on the clean pairwise margin immediately before (PRE) and after (POST) the attack batch for the six pre-specified replay points. All lower bounds remain positive and all expected-device clean labels remain unchanged. This supports short-window stability for the measured points but is not a uniform stationarity guarantee over the perturbation region.}
+ \label{fig:hardware-replay}
++\Description{Lower confidence bounds on clean margins before and after the attack batch remain positive for the six selected points.}
+ \end{figure}
+ 
+ \section{Additional Sensitivity Figures}
+-\begin{figure*}[!ht]
++\begin{figure}[!ht]
+ \centering
+ \includegraphics[width=0.82\textwidth]{figures/E6_alpha_shots_heatmap.pdf}
+ \caption{Certified fraction at $\epsilon=0.02$ as a joint function of encoder scale and shot budget. The left panel is the anchor audit and the right panel is the online device-measured certificate.}
+ \label{fig:alpha-shots}
+-\end{figure*}
++\Description{Two heatmaps compare certified fraction across encoder scale and measurement-shot budget for anchor-audit and online modes.}
++\end{figure}
+ 
+ \begin{figure}[!ht]
+ \centering
+-\includegraphics[width=\linewidth]{figures/E4_anchors_fashion_structured.png}
++\includegraphics[width=\linewidth]{figures/E4_anchors_fashion_structured.pdf}
+ \caption{Anchor-count and strategy sensitivity on Fashion Sneaker vs Boot. Increasing the number of anchors improves geometric coverage but can expose larger worst-case transfer drift.}
+ \label{fig:e4-anchor-sensitivity}
++\Description{Curves compare anchor-count and anchor-selection effects on coverage and transfer-aware certificate size.}
+ \end{figure}
+ 
+ \begin{figure}[!ht]
+ \centering
+-\includegraphics[width=\linewidth]{figures/E5_noise_sweep_fashion.png}
++\includegraphics[width=\linewidth]{figures/E5_noise_sweep_fashion.pdf}
+ \caption{Structured noise sensitivity on Fashion Sneaker vs Boot. Increasing readout and depolarizing noise progressively reduces deployment-aware radii and rapidly collapses the noise-aware propagated ball.}
+ \label{fig:e5-noise-sensitivity}
++\Description{Curves compare certificate modes as readout and depolarizing noise increase in the declared structured model.}
+ \end{figure}
+ 
+ \begin{figure}[!ht]
+@@ -1706,6 +1747,10 @@
+ \includegraphics[width=\columnwidth]{figures/drift_diagnostics.pdf}
+ \caption{Drift diagnostics comparing the declared calibrated model and anchor-fitted drift. The fitted quantity is an audit statistic and is not used as a formal global drift bound.}
+ \label{fig:drift-diagnostics}
++\Description{Panels compare declared calibrated-model discrepancy with anchor-fitted drift, which remains an audit statistic.}
+ \end{figure}
+ 
++\bibliographystyle{ACM-Reference-Format}
++\bibliography{references}
++
+ \end{document} 
+\ No newline at end of file
