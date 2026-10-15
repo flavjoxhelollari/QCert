@@ -1,0 +1,163 @@
+[
+  {
+    "number": 1,
+    "page": 7,
+    "label": "fig:overview",
+    "assets": [
+      "figures/overviewQCERT.pdf"
+    ]
+  },
+  {
+    "number": 2,
+    "page": 16,
+    "label": "fig:main-curves",
+    "assets": [
+      "figures/E1_certified_accuracy_means.pdf"
+    ]
+  },
+  {
+    "number": 3,
+    "page": 17,
+    "label": "fig:pgd-vs-online",
+    "assets": [
+      "figures/E2_pgd_vs_online.pdf"
+    ]
+  },
+  {
+    "number": 4,
+    "page": 18,
+    "label": "fig:ablation",
+    "assets": [
+      "figures/E7_tightening_bars.pdf"
+    ]
+  },
+  {
+    "number": 5,
+    "page": 18,
+    "label": "fig:shots",
+    "assets": [
+      "figures/E3_shot_scaling_fashion_sn_ab.pdf",
+      "figures/E3_shot_scaling_mnist_3v8.pdf"
+    ]
+  },
+  {
+    "number": 6,
+    "page": 19,
+    "label": "fig:scaling",
+    "assets": [
+      "figures/E9_certificate_vs_empirical_attack_radius.pdf"
+    ]
+  },
+  {
+    "number": 7,
+    "page": 20,
+    "label": "fig:correlation-control",
+    "assets": [
+      "figures/correlation_balls_and_boundary.pdf"
+    ]
+  },
+  {
+    "number": 8,
+    "page": 21,
+    "label": "fig:hardware-main",
+    "assets": [
+      "figures/IBM_final_ACR_hierarchy.pdf"
+    ]
+  },
+  {
+    "number": 9,
+    "page": 22,
+    "label": "fig:hardware-margin-refinement",
+    "assets": [
+      "figures/hardware_scalar_margin_refinement.pdf"
+    ]
+  },
+  {
+    "number": 10,
+    "page": 24,
+    "label": "fig:hardware-balls",
+    "assets": [
+      "figures/hardware_balls_and_confirmed_attacks.pdf"
+    ]
+  },
+  {
+    "number": 11,
+    "page": 25,
+    "label": "fig:hardware-pixel-examples",
+    "assets": [
+      "figures/hardware_pixel_running_examples.pdf"
+    ]
+  },
+  {
+    "number": 12,
+    "page": 26,
+    "label": "fig:replay",
+    "assets": [
+      "figures/IBM_replay_drift.pdf"
+    ]
+  },
+  {
+    "number": 13,
+    "page": 32,
+    "label": "fig:cudaq-check",
+    "assets": [
+      "figures/cudaq_validation_summary.pdf"
+    ]
+  },
+  {
+    "number": 14,
+    "page": 33,
+    "label": "fig:attack-strength",
+    "assets": [
+      "figures/attack_strength_readable_summary.pdf"
+    ]
+  },
+  {
+    "number": 15,
+    "page": 34,
+    "label": "fig:future-shot-budget",
+    "assets": [
+      "figures/sufficient_future_shot_budget.pdf"
+    ]
+  },
+  {
+    "number": 16,
+    "page": 36,
+    "label": "fig:hardware-replay",
+    "assets": [
+      "figures/IBM_replay_margin_stability.pdf"
+    ]
+  },
+  {
+    "number": 17,
+    "page": 36,
+    "label": "fig:alpha-shots",
+    "assets": [
+      "figures/E6_alpha_shots_heatmap.pdf"
+    ]
+  },
+  {
+    "number": 18,
+    "page": 37,
+    "label": "fig:e4-anchor-sensitivity",
+    "assets": [
+      "figures/E4_anchors_fashion_structured.pdf"
+    ]
+  },
+  {
+    "number": 19,
+    "page": 37,
+    "label": "fig:e5-noise-sensitivity",
+    "assets": [
+      "figures/E5_noise_sweep_fashion.pdf"
+    ]
+  },
+  {
+    "number": 20,
+    "page": 37,
+    "label": "fig:drift-diagnostics",
+    "assets": [
+      "figures/drift_diagnostics.pdf"
+    ]
+  }
+]

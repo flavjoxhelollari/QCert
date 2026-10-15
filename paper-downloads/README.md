@@ -1,21 +1,21 @@
 # QCert paper downloads
 
-The current revision is under `compact-current/` (ACM TIST journal layout, 41 pages; uploaded draft: 48 pages):
+The current PI-based ACM TIST revision is in `pi-integrated/`:
 
-- `compact-current/main_paper.pdf`: updated compiled paper.
-- `compact-current/main_paper.tex`: updated source.
-- `compact-current/QCert_compact_TIST.zip`: complete Overleaf project with all figures, source, numerical inputs and verification records.
-- `compact-current/README.md`: exact changes and remaining author tasks.
+- `pi-integrated/main_paper.pdf`: revised 38-page PDF.
+- `pi-integrated/main_paper.tex`: main LaTeX source.
+- `pi-integrated/QCert_TIST_PI_integrated.zip`: complete Overleaf project, numerical inputs and verification material.
+- `pi-integrated/QCert_TIST_figure_PDFs.zip`: the 21 cited figure PDF assets.
+- `pi-integrated/REVISION_NOTES.md`: editorial decisions, preserved/new evidence and remaining gaps.
+- `pi-integrated/FIGURE_INDEX.md`: figure numbers, pages and filenames.
 
-The results, proofs, all 20 figures and all 10 tables are retained. Seven wrongly attached equation labels are repaired. For this private repository, open file links while logged into GitHub and use **Download raw**; unauthenticated archive URLs will fail.
+With identical TeXcount settings, the revision removes 21.7% of main text, 34.3% of hardware-section text and 16.9% overall relative to the preceding ACM source. The main text is close in length to the uploaded PI version, with later evidence retained. All ten tables, formal results and proofs are preserved; the duplicate sandwich panel is removed.
 
-The previous IEEE revision remains under `final/` (the intervening ACM manuscript release is retained under `tist-current/`):
+This repository is private: open file links while logged into GitHub, then use **Download raw**. Unauthenticated archive URLs will fail.
 
-- `final/QCert_final_update.zip`: clean Overleaf project, corrected LaTeX, compiled paper and all 21 publication figure PDFs.
-- `final/main_paper.tex`: updated source directly.
-- `final/main_paper.pdf`: compiled 30-page paper.
-- `final/QCert_final_figures_PDFs.zip`: all publication figure PDFs.
-- `final/QCert_reproducibility.zip`: plotting sources, data and verification records.
+Previous releases remain available:
 
-Earlier release folders and ZIPs are retained. The current scope, verification and
-remaining checkpoint-dependent audit export are documented in `compact-current/README.md`.
+- `compact-current/`: previous 41-page ACM journal-layout release.
+- `tist-current/`: initial ACM manuscript-layout release.
+- `pi-headings/` and `math-review/`: earlier PI and mathematical-review drafts.
+- `final/`: earlier IEEE revision and figures.

@@ -1,0 +1,25 @@
+{
+  "definition_environments_retained_unchanged": 2,
+  "problem_environments_retained_unchanged": 3,
+  "assumption_environments_retained_unchanged": 2,
+  "lemma_environments_retained_unchanged": 3,
+  "proposition_environments_retained_unchanged": 3,
+  "theorem_environments_retained_unchanged": 1,
+  "corollary_environments_retained_unchanged": 4,
+  "proof_environments_retained_unchanged": 1,
+  "unchanged_tables": 10,
+  "complete_framework_unchanged_except_documented_relocation": true,
+  "complete_proof_appendix_unchanged_except_documented_relocation": true,
+  "retained_figure_labels": 20,
+  "duplicate_sandwich_panel_removed": true,
+  "numbered_equation_labels": 34,
+  "identifiers_visible_in_pdf": true,
+  "redrawn_figure_values_match_archive": true,
+  "redrawn_figure_assets": [
+    "figures/IBM_final_ACR_hierarchy.pdf",
+    "figures/hardware_balls_and_confirmed_attacks.pdf"
+  ],
+  "unchanged_inherited_figure_assets": 21,
+  "pages": 38,
+  "word_count_definition": "See count_words.py; no comparison to another tool's reported counts is implied."
+}

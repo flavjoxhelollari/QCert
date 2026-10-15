@@ -1,0 +1,28 @@
+{
+  "case": "mnist_3v8_s0_p711",
+  "hardware_certification_ordinal": 711,
+  "pca_distance": 0.9900000000000002,
+  "pixel_distance": 1.2751184532592366,
+  "expected_pca_lower_bound": 0.04675304244469098,
+  "expected_pixel_lower_bound": 0.04675174988042879,
+  "clean_representative_change_l2": 0.0,
+  "projection_operator_norm": 1.0000000051748232,
+  "clean_lift": {
+    "pca_residual_l2": 1.2923223301511016e-06,
+    "pixel_min": 0.0,
+    "pixel_max": 1.0,
+    "scope": "Original raw test image; reconstruction mismatch is charged in the radius."
+  },
+  "attack_lift": {
+    "iterations": 103,
+    "pca_residual_l2": 9.708990554335351e-10,
+    "pixel_min": 0.0,
+    "pixel_max": 1.0
+  },
+  "original_attack_margin_upper": -0.048505708925507,
+  "transported_attack_margin_upper": -0.04850564927268694,
+  "confidence_per_candidate": 0.99,
+  "shots_per_binding": 8192,
+  "scope": "Verified bounded-pixel realizations of archived clean/attack PCA bindings. Expected-label confirmation belongs to the original hardware execution window. Interior point is certified, not newly queried. Pixel and PCA distances differ. Reconstructed PCA checked against all 1000 archived coordinates.",
+  "task_test_index": 1426
+}

@@ -1,0 +1,2 @@
+task,seed,point,shots,delta_confirm,label,pred_clean,pred_attack,clean_margin,clean_margin_lower,clean_expected_label_confirmed,attack_margin,attack_margin_upper,sampled_attack_flip,confirmed_expected_label_flip,c_yj,s_confirm,r_general,r_product,attack_radius,attack_over_general,attack_over_product
+fashion_sn_ab,2,555,98304,0.01,0,0,1,2.787663842084536,2.656225268085712,True,-0.14495467039644894,-0.013516096397624716,True,True,5.364153665434125,0.02450313361561517,0.035877,0.071753,0.804375,22.42035287231374,11.210332669017323

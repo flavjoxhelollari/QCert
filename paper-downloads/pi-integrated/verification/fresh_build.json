@@ -1,0 +1,8 @@
+{
+  "zip_extraction_and_fresh_build": "passed",
+  "pages": 38,
+  "text_matches_inspected_pdf": true,
+  "revision_checks": "passed",
+  "numerical_and_font_checks": "passed",
+  "archived_hardware_claims": "103/103 passed"
+}

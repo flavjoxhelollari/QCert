@@ -1,0 +1,106 @@
+   section       claim                                                                  paper   recomputed
+ok stage1        mnist_3v8 ACR_sim                                                     0.1139     0.113941
+ok stage1        mnist_3v8 ACR_online general-K                                        0.0352    0.0351807
+ok stage1        mnist_3v8 ACR_online product-K                                        0.0704    0.0703614
+ok stage1        mnist_3v8 ACR_audit                                                   0.0468    0.0468144
+ok stage1        mnist_3v8 hardware online accuracy                                     0.983     0.983333
+ok stage1        fashion_sn_ab ACR_sim                                                 0.1737     0.173672
+ok stage1        fashion_sn_ab ACR_online general-K                                    0.0629    0.0629146
+ok stage1        fashion_sn_ab ACR_online product-K                                    0.1258     0.125829
+ok stage1        fashion_sn_ab ACR_audit                                               0.1033     0.103274
+ok stage1        fashion_sn_ab hardware online accuracy                                 0.883     0.883333
+ok stage2        in-radius online stress queries                                          104          104
+ok stage2        label changes among them                                                   0            0
+ok sensitivity   fashion_sn_ab conf=0.05 Q=1 s_test                                     0.106     0.106143
+ok sensitivity   fashion_sn_ab conf=0.05 Q=1 ACR_online,gen                            0.0629    0.0629146
+ok sensitivity   fashion_sn_ab conf=0.05 Q=1 Cert@0.02                                  0.817     0.816667
+ok sensitivity   fashion_sn_ab conf=0.05 Q=100 s_test                                   0.142      0.14234
+ok sensitivity   fashion_sn_ab conf=0.05 Q=100 ACR_online,gen                          0.0588    0.0588339
+ok sensitivity   fashion_sn_ab conf=0.05 Q=100 Cert@0.02                                0.817     0.816667
+ok sensitivity   fashion_sn_ab conf=0.01 Q=1 s_test                                      0.12      0.12004
+ok sensitivity   fashion_sn_ab conf=0.01 Q=1 ACR_online,gen                            0.0598    0.0597688
+ok sensitivity   fashion_sn_ab conf=0.01 Q=1 Cert@0.02                                  0.817     0.816667
+ok sensitivity   fashion_sn_ab conf=0.01 Q=100 s_test                                   0.153     0.152984
+ok sensitivity   fashion_sn_ab conf=0.01 Q=100 ACR_online,gen                          0.0561     0.056148
+ok sensitivity   fashion_sn_ab conf=0.01 Q=100 Cert@0.02                                0.783     0.783333
+ok sensitivity   fashion_sn_ab conf=0.001 Q=1 s_test                                    0.138     0.137502
+ok sensitivity   fashion_sn_ab conf=0.001 Q=1 ACR_online,gen                           0.0559    0.0559318
+ok sensitivity   fashion_sn_ab conf=0.001 Q=1 Cert@0.02                                 0.783     0.783333
+ok sensitivity   fashion_sn_ab conf=0.001 Q=100 s_test                                  0.167     0.167037
+ok sensitivity   fashion_sn_ab conf=0.001 Q=100 ACR_online,gen                         0.0527    0.0527288
+ok sensitivity   fashion_sn_ab conf=0.001 Q=100 Cert@0.02                                0.75         0.75
+ok sensitivity   mnist_3v8 conf=0.05 Q=1 s_test                                         0.106     0.106143
+ok sensitivity   mnist_3v8 conf=0.05 Q=1 ACR_online,gen                                0.0352    0.0351807
+ok sensitivity   mnist_3v8 conf=0.05 Q=1 Cert@0.02                                      0.667     0.666667
+ok sensitivity   mnist_3v8 conf=0.05 Q=100 s_test                                       0.142      0.14234
+ok sensitivity   mnist_3v8 conf=0.05 Q=100 ACR_online,gen                              0.0314    0.0313824
+ok sensitivity   mnist_3v8 conf=0.05 Q=100 Cert@0.02                                    0.633     0.633333
+ok sensitivity   mnist_3v8 conf=0.01 Q=1 s_test                                          0.12      0.12004
+ok sensitivity   mnist_3v8 conf=0.01 Q=1 ACR_online,gen                                0.0322    0.0322273
+ok sensitivity   mnist_3v8 conf=0.01 Q=1 Cert@0.02                                      0.633     0.633333
+ok sensitivity   mnist_3v8 conf=0.01 Q=100 s_test                                       0.153     0.152984
+ok sensitivity   mnist_3v8 conf=0.01 Q=100 ACR_online,gen                               0.029    0.0290239
+ok sensitivity   mnist_3v8 conf=0.01 Q=100 Cert@0.02                                    0.617     0.616667
+ok sensitivity   mnist_3v8 conf=0.001 Q=1 s_test                                        0.138     0.137502
+ok sensitivity   mnist_3v8 conf=0.001 Q=1 ACR_online,gen                               0.0288     0.028835
+ok sensitivity   mnist_3v8 conf=0.001 Q=1 Cert@0.02                                     0.617     0.616667
+ok sensitivity   mnist_3v8 conf=0.001 Q=100 s_test                                      0.167     0.167037
+ok sensitivity   mnist_3v8 conf=0.001 Q=100 ACR_online,gen                              0.026    0.0260257
+ok sensitivity   mnist_3v8 conf=0.001 Q=100 Cert@0.02                                     0.6          0.6
+ok final         plan SHA-256 matches pre-registered digest                                 1            1
+ok final         s_confirm (8192 shots, delta=0.01)                                   0.08488    0.0848813
+ok final         sampled attack flips (of 6)                                                6            6
+ok final         confirmed expected-device flips (of 6)                                     1            1
+ok final         archived upper bounds reproduced (max abs err)                             0  1.66533e-16
+ok final         PRE clean labels confirmed (of 6)                                          6            6
+ok final         POST clean labels confirmed (of 6)                                         6            6
+ok final         median PRE-POST drift                                                 0.0204    0.0204148
+ok final         max PRE-POST drift                                                      0.03    0.0300303
+ok candidates    fashion_sn_ab s0/839 r_gen (Stage 1)                                  0.0108     0.010847
+ok candidates    fashion_sn_ab s0/839 initial margin UB                                 0.346     0.346019
+ok candidates    fashion_sn_ab s1/951 r_gen (Stage 1)                                  0.0276     0.027589
+ok candidates    fashion_sn_ab s1/951 initial margin UB                                0.3455     0.345545
+ok candidates    fashion_sn_ab s2/555 r_gen (Stage 1)                                  0.0359     0.035877
+ok candidates    fashion_sn_ab s2/555 initial margin UB                                0.3072     0.307228
+ok candidates    mnist_3v8 s0/711 r_gen (Stage 1)                                      0.0347     0.034726
+ok candidates    mnist_3v8 s0/711 initial margin UB                                   -0.0485   -0.0485057
+ok candidates    mnist_3v8 s1/534 r_gen (Stage 1)                                      0.0205     0.020466
+ok candidates    mnist_3v8 s1/534 initial margin UB                                    0.4912     0.491204
+ok candidates    mnist_3v8 s2/298 r_gen (Stage 1)                                      0.0327     0.032651
+ok candidates    mnist_3v8 s2/298 initial margin UB                                    0.3307     0.330736
+ok candidates    high-shot follow-up = most negative Fashion attack margin (seed)           2            2
+ok highshot      s_confirm (98304 shots)                                               0.0245    0.0245031
+ok highshot      attack margin upper bound                                            -0.0135   -0.0135161
+ok highshot      clean label confirmed                                                      1            1
+ok highshot      expected-device flip confirmed                                             1            1
+ok sandwich      MNIST r_dev lower (general K)                                         0.0468     0.046753
+ok sandwich      MNIST r_dev lower (product K)                                         0.0935    0.0935061
+ok sandwich      MNIST attack radius (upper endpoint)                                    0.99         0.99
+ok sandwich      MNIST gap general K                                                     21.2      21.1751
+ok sandwich      MNIST gap product K                                                     10.6      10.5875
+ok sandwich      Fashion r_dev lower (general K)                                       0.0616    0.0616301
+ok sandwich      Fashion r_dev lower (product K)                                       0.1233      0.12326
+ok sandwich      Fashion attack radius (upper endpoint)                                 0.804     0.804375
+ok sandwich      Fashion gap general K                                                   13.1      13.0517
+ok sandwich      Fashion gap product K                                                    6.5      6.52583
+ok sandwich      familywise bound, 7 attack-side tests x delta/2                        0.035        0.035
+ok architecture  fashion_sn_ab (q=4,L=2) attacks found on positive-certified points         0            0
+ok architecture  fashion_sn_ab (q=4,L=4) attacks found on positive-certified points         0            0
+ok architecture  fashion_sn_ab (q=6,L=2) attacks found on positive-certified points         0            0
+ok architecture  fashion_sn_ab (q=6,L=4) attacks found on positive-certified points         0            0
+ok architecture  fashion_sn_ab (q=8,L=2) attacks found on positive-certified points         0            0
+ok architecture  fashion_sn_ab (q=8,L=4) attacks found on positive-certified points         0            0
+ok architecture  mnist_3v8 (q=6,L=2) attacks found on positive-certified points             0            0
+ok architecture  mnist_3v8 (q=6,L=4) attacks found on positive-certified points             0            0
+ok architecture  mnist_3v8 (q=8,L=2) attacks found on positive-certified points             0            0
+ok architecture  mnist_3v8 (q=8,L=4) attacks found on positive-certified points             0            0
+ok architecture  mnist_3v8 (q=4,L=2) attacks found                                         12           12
+ok architecture  mnist_3v8 (q=4,L=2) eligible points                                      280          280
+ok architecture  mnist_3v8 (q=4,L=2) min attack/cert ratio                               7.98      7.97742
+ok architecture  mnist_3v8 (q=4,L=2) median attack/cert ratio                            31.9       31.863
+ok architecture  mnist_3v8 (q=4,L=4) attacks found                                          7            7
+ok architecture  mnist_3v8 (q=4,L=4) eligible points                                      267          267
+ok architecture  mnist_3v8 (q=4,L=4) min attack/cert ratio                               9.53      9.52567
+ok architecture  mnist_3v8 (q=4,L=4) median attack/cert ratio                            33.3      33.3062
+
+103/103 claims reproduced from archived results.

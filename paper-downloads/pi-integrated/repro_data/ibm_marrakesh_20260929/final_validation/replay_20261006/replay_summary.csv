@@ -1,0 +1,7 @@
+task,seed,point,pre_expected_label_confirmed,confirmed_expected_label_flip,rdev_lower_general,m_pre_shift,m_pre_band,attack_margin_shift,attack_margin_band
+fashion_sn_ab,0,839,True,False,0.022922,-0.1997,1.1256,-0.1704,1.1256
+fashion_sn_ab,1,951,True,False,0.042524,-0.2359,0.9447,-0.1418,0.9447
+fashion_sn_ab,2,555,True,False,0.052457,0.0483,1.0529,-0.0399,1.0529
+mnist_3v8,0,711,True,False,0.044426,-0.1430,1.4803,0.1066,1.4803
+mnist_3v8,1,534,True,False,0.037113,0.1358,1.5163,-0.1644,1.5163
+mnist_3v8,2,298,True,False,0.051077,0.4498,1.5322,0.1476,1.5322
