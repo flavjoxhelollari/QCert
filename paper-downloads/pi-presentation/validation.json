@@ -1,0 +1,12 @@
+{
+  "slides": 12,
+  "main_slides": 8,
+  "backup_slides": 4,
+  "paper_commit": "057bad8cb44521e1f2fc91930b4a7b922c5e9d85",
+  "build": "passed",
+  "overfull_boxes": 0,
+  "undefined_references_or_controls": 0,
+  "type3_fonts": 0,
+  "all_six_figure_pdfs_match_paper": true,
+  "new_QPU_execution": false
+}

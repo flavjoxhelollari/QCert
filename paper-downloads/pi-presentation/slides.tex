@@ -1,0 +1,195 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\definecolor{Qnavy}{HTML}{16324F}
+\definecolor{Qteal}{HTML}{007C83}
+\definecolor{Qgray}{HTML}{54616D}
+\setbeamercolor{normal text}{fg=Qnavy,bg=white}
+\setbeamercolor{frametitle}{fg=Qnavy,bg=white}
+\setbeamercolor{structure}{fg=Qteal}
+\setbeamercolor{alerted text}{fg=Qteal}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{Qteal}$\bullet$}
+\setbeamertemplate{footline}{\hspace{.45cm}\color{Qgray}\scriptsize QCert\quad|\quad ACM TIST PI update\hfill\insertframenumber\hspace{.45cm}\vspace{.16cm}}
+\setbeamersize{text margin left=.55cm,text margin right=.55cm}
+\newcommand{\source}[1]{\par\vspace{.05cm}{\scriptsize\color{Qgray}#1\par}}
+\newcommand{\qtakeaway}[1]{\vspace{.12cm}{\normalsize\bfseries #1\par}}
+\begin{document}
+
+\begin{frame}{Paper update: new evidence and clearer guarantees}
+\textbf{What the additions address}
+\vspace{.18cm}
+\begin{enumerate}
+\item Does the attack evidence depend on one optimizer or implementation?
+\item What happens when a certificate's state assumption is violated?
+\item Can the same hardware observations yield tighter certificates?
+\item What do the certified neighborhoods and attacks look like?
+\end{enumerate}
+\vspace{.25cm}
+\alert{New computational evaluations, same-shot analysis and visualizations.}
+\medskip
+The trained models and original QPU campaign are unchanged.
+\source{Eight main slides; four backup slides. Paper revision: commit 057bad8.}
+\end{frame}
+
+\begin{frame}{Stronger attacks: testing dependence on PGD}
+\source{Adapted PGD/CW/binary-FAB ensemble; exact simulator and affine proxy. Paper Fig. 14; Appendix B.3.}
+\vspace{.10cm}
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+Cumulative nominal gradient budget & Counterexamples found\\
+\midrule
+1,640 & 3,069\\
+5,240 & 3,078\\
+12,240 & 3,080\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item 1,000 inputs/task, 3 seeds and 2 targets: 12,000 model--input evaluations per level; search cap 1.2.
+\item On 3,079 paired successes, median distance shortening is \alert{0.63\%}; \alert{283} improve by more than \alert{10\%}.
+\end{itemize}
+\qtakeaway{The extra searches expose a tail of closer counterexamples.}
+\source{These are upper bounds from found attacks. Counts repeat inputs across models; searches do not establish true boundary distances.}
+\end{frame}
+
+\begin{frame}{CUDA-Q: checking the attack computation}
+\source{Independent circuit backend; shared classical encoder/head and declared affine proxy. Appendix B.2.}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Audit at 6 clean inputs and 6 stored attacks & Maximum error\\
+\midrule
+Logits & $1.78\times10^{-15}$\\
+Logit Jacobian & $9.99\times10^{-16}$\\
+Margin-gradient $\ell_2$ difference & $2.53\times10^{-15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item CUDA-Q parameter-shift derivatives agree with PyTorch differentiation.
+\item \alert{6/6} archived proxy flips reproduced; CUDA-Q PGD reruns also find \alert{6/6} flips (80 steps, 6 restarts).
+\end{itemize}
+\qtakeaway{This checks the forward and gradient calculations used by the attacks.}
+\source{Exact simulator/proxy evidence. Hardware gradients, global attack optimality and GPU acceleration are not established. The larger endpoint export covers 11/12 cases.}
+\end{frame}
+
+\begin{frame}{Testing the pre-encoding assumption}
+\source{Four-qubit constructed control; 41 pre-encoding correlation settings. Paper Fig. 7.}
+\begin{center}
+\includegraphics[width=.98\linewidth,height=4.65cm,keepaspectratio]{figures/correlation_balls_and_boundary.pdf}
+\end{center}
+\qtakeaway{Product formula overstates the known radius at 27/41 settings; general-state formula at 0/41.}
+\source{The product formula is deliberately misapplied to correlated pre-states. This is an analytic/simulator control, not a hardware violation count.}
+\end{frame}
+
+\begin{frame}{Tighter certificates from the same hardware shots}
+\source{Original 4096-shot observations; unchanged general-state sensitivity and 95\% per-certificate confidence. Paper Fig. 9.}
+\begin{center}
+\includegraphics[width=.93\linewidth,height=4.65cm,keepaspectratio]{figures/hardware_scalar_margin_refinement.pdf}
+\end{center}
+\qtakeaway{ACR: MNIST +8.35\%; Fashion +4.91\%. No additional QPU queries.}
+\source{Direct binary-margin concentration replaces the coordinate-vector union bound. Original zero-radius abstentions stay zero. The trained classifier is unchanged.}
+\end{frame}
+
+\begin{frame}{Reading a certified ball and an attack endpoint}
+\source{MNIST example from paper Fig. 10: original Marrakesh window, seed 0, point 711.}
+\begin{center}
+{\small\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+Certified ball & Radius bracket & Hardware margins\\
+\end{tabular*}}\par\vspace{.05cm}
+\includegraphics[width=.98\linewidth,height=4.55cm,keepaspectratio,trim=0 186.5bp 0 62bp,clip]{figures/hardware_balls_and_confirmed_attacks.pdf}
+\end{center}
+\qtakeaway{General-state bound $R=0.0467$; confirmed attack $U=0.9900$ in PCA space.}
+\source{Solid circle: certified strict interior. Dashed circle: conditional product-state companion. The true nearest boundary lies somewhere in the bracket; the endpoint is not a measured true radius. Nominal confidence is per pre-specified pair under stationarity.}
+\end{frame}
+
+\begin{frame}{Making the archived examples visible in pixel space}
+\source{Paper Fig. 11: bounded-pixel realizations of the two originally confirmed examples.}
+\begin{center}
+\includegraphics[width=.95\linewidth,height=5.0cm,keepaspectratio]{figures/hardware_pixel_running_examples.pdf}
+\end{center}
+\qtakeaway{Clean image $\to$ certified interior $\to$ archived attack $\to$ actual pixel changes.}
+\source{Reconstructed PCA map; numerical errors charged. Pixel and PCA distances differ. Interior points were not newly queried; the original hardware confirmation count remains two. This is an $\ell_2$, not a perceptual, guarantee.}
+\end{frame}
+
+\begin{frame}{What changed in the manuscript; what to review}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\textbf{A shorter presentation}
+\begin{itemize}
+\item Main text: \alert{$-21.7\%$}.
+\item Hardware section: \alert{$-34.3\%$}.
+\item Whole paper: \alert{$-16.9\%$}.
+\item Repetition and duplicate sandwich panel removed.
+\item Formal results, proofs and ten tables retained.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}
+\textbf{PI review priorities}
+\begin{itemize}
+\item Theorem 1 and Corollary 2: sensitivity, drift and confidence semantics.
+\item General-state versus conditional product-state claims.
+\item Selected attacks versus population tightness.
+\item Remaining data/metadata availability gaps.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{.20cm}
+\qtakeaway{The additions strengthen evaluation, tighten the analysis and make the bounds interpretable.}
+\source{ACM TIST confirmed. Word changes compare the two ACM sources using identical TeXcount weights; page count is 38 versus 41. The last editing pass added no new experiment execution.}
+\end{frame}
+
+\begin{frame}{Backup: complementary attacks and budget profiles}
+\begin{center}
+\includegraphics[width=.98\linewidth,height=6.3cm,keepaspectratio]{figures/attack_strength_readable_summary.pdf}
+\end{center}
+\source{Paper Fig. 14. Adapted ensemble on expected models; observed budget trends do not prove global minimum-distance optimality.}
+\end{frame}
+
+\begin{frame}{Backup: an analytically sufficient future-shot budget}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.52\textwidth}
+\includegraphics[width=\linewidth]{figures/sufficient_future_shot_budget.pdf}
+\end{column}
+\begin{column}{.45\textwidth}
+\begin{itemize}
+\item Clean budget stays at 4096.
+\item 2444 future shots suffice to preserve the original positive radii under the refined analysis.
+\item \alert{40.3\% fewer future shots}; 20.2\% less for one clean/future pair.
+\end{itemize}
+\end{column}
+\end{columns}
+\qtakeaway{A derived budget, not an executed reduced-shot hardware experiment.}
+\source{Paper Fig. 15; same sensitivity and 95\% per-certificate confidence allocation.}
+\end{frame}
+
+\begin{frame}{Backup: the formal clarification for PI review}
+For every measurable $A$ with $\|A(O)-x\|_2<\epsilon^*(O)$ whenever $\epsilon^*(O)>0$:
+\[
+\Pr\!\left[\epsilon^*(O)>0\ \text{and}\
+\widehat y_{\rm future}(A(O))\ne\widehat y(O)\right]\le\delta.
+\]
+\begin{itemize}
+\item A zero radius is \alert{abstention}.
+\item A positive radius protects its \alert{strict interior}.
+\item The bound controls joint issuance and failure; it is not conditional error given issuance.
+\item Exact stationarity can be replaced by a separately justified temporal-drift envelope, charged in Corollary 2.
+\end{itemize}
+\source{Theorem 1: paper page 12. Corollary 2: page 11. Physical-channel, shot-independence and drift assumptions remain explicit.}
+\end{frame}
+
+\begin{frame}{Backup: evidence boundaries and remaining gaps}
+\begin{itemize}
+\item \textbf{Hardware:} original Marrakesh campaign; two expected-label attack confirmations in the original window. Fez/Torino results are noise-model simulations.
+\item \textbf{CUDA-Q:} broader endpoint export is 11/12; missing Fashion seed 2 affine-proxy checkpoint/export (1000 rows, 221 clean-correct successes).
+\item \textbf{Timing:} original GPU/driver/software identifiers are unavailable; no GPU speedup is claimed.
+\item \textbf{Provenance:} job IDs and frozen plan are provided; raw ISA payloads and Stage 1/2 dashboard usage records are absent from the companion export.
+\item \textbf{Verification:} 103/103 archived numerical claims reproduced; this does not establish physical noise assumptions.
+\end{itemize}
+\source{One-week replay is pointwise diagnostic evidence. The original MNIST attack was sampled again but not statistically reconfirmed at the replay budget.}
+\end{frame}
+\end{document}

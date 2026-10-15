@@ -13,6 +13,8 @@ With identical TeXcount settings, the revision removes 21.7% of main text, 34.3%
 
 This repository is private: open file links while logged into GitHub, then use **Download raw**. Unauthenticated archive URLs will fail.
 
+For the PI meeting, `pi-presentation/` contains an eight-slide update, four backup slides, a timed speaking script and the editable presentation ZIP. Start with `pi-presentation/slides.pdf` and `pi-presentation/speaker_notes.md`.
+
 Previous releases remain available:
 
 - `compact-current/`: previous 41-page ACM journal-layout release.
