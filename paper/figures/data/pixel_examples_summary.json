@@ -1,0 +1,110 @@
+{
+ "mnist_3v8_s0_p711": {
+  "task": "mnist_3v8",
+  "seed": 0,
+  "point": 711,
+  "test_index": 1426,
+  "label": 1,
+  "pred_attack": 0,
+  "confirmed": true,
+  "pca_attack_radius": 0.99,
+  "pixel_distance": 1.275118462198309,
+  "clean_residual": 1.2525939956119703e-06,
+  "attack_residual": 1.2300449440205884e-15,
+  "box": [
+   -3.315605942739476e-13,
+   1.0000000000002083
+  ],
+  "iters": 136
+ },
+ "mnist_3v8_s1_p534": {
+  "task": "mnist_3v8",
+  "seed": 1,
+  "point": 534,
+  "test_index": 1063,
+  "label": 1,
+  "pred_attack": 0,
+  "confirmed": false,
+  "pca_attack_radius": 0.938437,
+  "pixel_distance": 1.319905853342733,
+  "clean_residual": 2.5836648962232233e-06,
+  "attack_residual": 2.161551767847218e-15,
+  "box": [
+   -2.0401668787655176e-13,
+   1.0000000000002367
+  ],
+  "iters": 120
+ },
+ "mnist_3v8_s2_p298": {
+  "task": "mnist_3v8",
+  "seed": 2,
+  "point": 298,
+  "test_index": 581,
+  "label": 1,
+  "pred_attack": 0,
+  "confirmed": false,
+  "pca_attack_radius": 0.763125,
+  "pixel_distance": 0.8907379040966918,
+  "clean_residual": 1.071929291133003e-06,
+  "attack_residual": 2.5193823286109263e-15,
+  "box": [
+   -1.7374952698446455e-13,
+   1.000000000000331
+  ],
+  "iters": 109
+ },
+ "fashion_sn_ab_s0_p839": {
+  "task": "fashion_sn_ab",
+  "seed": 0,
+  "point": 839,
+  "test_index": 1666,
+  "label": 0,
+  "pred_attack": 1,
+  "confirmed": false,
+  "pca_attack_radius": 0.78375,
+  "pixel_distance": 0.9290967856386425,
+  "clean_residual": 2.6894137143424944e-06,
+  "attack_residual": 2.775696335971696e-15,
+  "box": [
+   -2.6036033202643947e-13,
+   1.0000000000002107
+  ],
+  "iters": 121
+ },
+ "fashion_sn_ab_s1_p951": {
+  "task": "fashion_sn_ab",
+  "seed": 1,
+  "point": 951,
+  "test_index": 1898,
+  "label": 1,
+  "pred_attack": 0,
+  "confirmed": false,
+  "pca_attack_radius": 0.804375,
+  "pixel_distance": 1.297342153379889,
+  "clean_residual": 1.7556730887421218e-06,
+  "attack_residual": 1.665797065633485e-15,
+  "box": [
+   -2.383649301732747e-13,
+   0.9679533306637622
+  ],
+  "iters": 174
+ },
+ "fashion_sn_ab_s2_p555": {
+  "task": "fashion_sn_ab",
+  "seed": 2,
+  "point": 555,
+  "test_index": 1088,
+  "label": 0,
+  "pred_attack": 1,
+  "confirmed": true,
+  "pca_attack_radius": 0.804375,
+  "pixel_distance": 1.1227424097263392,
+  "clean_residual": 1.5899090087997243e-06,
+  "attack_residual": 2.025966904339278e-15,
+  "box": [
+   -3.5168256597097994e-13,
+   0.9999999999999907
+  ],
+  "iters": 245
+ }
+}

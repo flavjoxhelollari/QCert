@@ -951,30 +951,29 @@ Attack / nearest opposite-class distance & .511 & .468 \\
 \FloatBarrier
 \subsection{\PIheading{Pixel-space realizations of the archived attacks}}
 \label{sec:pixel-examples}
-Figure~\ref{fig:hardware-pixel-examples} makes the two archived counterexamples visible as valid normalized-pixel inputs. The ordinary PCA preprocessing is reconstructed from public MNIST/Fashion-MNIST and validated against all 1000 archived certification inputs per task; it is not claimed to be byte-identical to the original fitted object. Appendix~\ref{app:pixel-validation} reports the reconstruction errors, feasible lifts and margin charges.
+Figure~\ref{fig:hardware-pixel-examples} makes all six pre-specified beyond-boundary attacks (Table~\ref{tab:six-candidates}) visible as valid normalized-pixel inputs. Two of them, MNIST seed~0/point~711 and Fashion seed~2/point~555, are the statistically confirmed hardware counterexamples. The other four changed the sampled hardware label without statistical confirmation, and we show them as additional examples of the attack scale only. The ordinary PCA preprocessing is reconstructed from public MNIST/Fashion-MNIST and validated against all 1000 archived certification inputs per task; it is not claimed to be byte-identical to the original fitted object. Appendix~\ref{app:pixel-validation} reports the reconstruction errors, feasible lifts and margin charges.
 
 For a clean lift $\widehat{\tilde x}_c\in[0,1]^{784}$, let $e_x=\norm{\widehat P(\widehat{\tilde x}_c-\widehat\mu)-x}_2$. The PCA lower bound pulls back to
 \begin{equation}
 r_{\rm pix}=\left[\frac{\underline r_{\rm dev}-e_x}{\norm{\widehat P}_{2\to2}}\right]_+.
 \label{eq:pixel-reconstruction-charge}
 \end{equation}
-The two resulting pixel lower bounds are $0.046752$ and $0.061629$; feasible attacks lie at distances $1.275118$ and $1.122742$. Their PCA distances are $0.990000$ and $0.804375$. The two norms differ and must not be equated. Both original expected-label confirmations survive charging the attack reprojection error by $c_{yj}\Kdev e_{\rm atk}$. The interior images lie at $0.999r_{\rm pix}$ along the feasible displacement; they are certified points, not new physical queries. These are feasible pixel examples, not certified minimum-norm or perceptual attacks, and the hardware confirmation count remains two.
+The two resulting pixel lower bounds are $0.046752$ and $0.061629$; feasible attacks lie at distances $1.275118$ and $1.122742$. Their PCA distances are $0.990000$ and $0.804375$. The two norms differ and must not be equated. Both original expected-label confirmations survive charging the attack reprojection error by $c_{yj}\Kdev e_{\rm atk}$. The four unconfirmed attacks lie at pixel distances between $0.891$ and $1.320$. The certified pixel balls are more than an order of magnitude smaller than every attack distance, so a certified interior point would be visually indistinguishable from the clean image, and the figure therefore shows the clean and attacked inputs only. These are feasible pixel examples, not certified minimum-norm or perceptual attacks, and the hardware confirmation count remains two.
 
-% TODO - enhance w more 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.89\textwidth]{figures/hardware_pixel_running_examples.pdf}
-\caption{Pixel realizations of two originally confirmed hardware
-attacks. Each row shows the original image, a point strictly inside
-its expected-device certified pixel ball, a bounded-pixel realization
-of the archived attack, and its actual signed pixel changes.
-All displayed inputs lie in $[0,1]^{784}$; attack PCA reprojection
-errors are below $10^{-9}$. Numerical mismatch is charged in the
-lower bounds and attack confirmations. Interior points are certified
-rather than newly queried, and confirmations refer to the original
-execution window. Pixel and PCA distances differ.}
+\caption{Pixel realizations of all six pre-specified beyond-boundary
+hardware attacks. Each column shows the original test image, the closest
+image in $[0,1]^{784}$ whose PCA coordinates equal the archived attack,
+and the signed pixel change on a shared scale. Bold frames mark the two
+statistically confirmed expected-label flips; the other four changed the
+sampled hardware label only. Labels below the attacks give the attacked
+label and the PCA and pixel distances, which differ. Attack PCA
+reprojection errors are below $10^{-9}$, and confirmations refer to the
+original execution window.}
 \label{fig:hardware-pixel-examples}
-\Description{Two image rows show the clean input, a certified interior point, a bounded-pixel realization of an archived attack and signed pixel changes on a shared scale.}
+\Description{Six columns, one per pre-specified hardware attack, show the clean test image, its bounded-pixel attack realization and the signed pixel change; the two confirmed attacks have bold frames.}
 \end{figure}
 
 
@@ -1416,7 +1415,7 @@ projection of data. No hardware observations enter this control.
 \subsection{Pixel reconstruction and feasible lifts}\label{app:pixel-validation}
 The reconstructed unwhitened PCA map is checked against all 1000 archived certification inputs per task. Maximum coordinate errors are $9.54\times10^{-7}$ (MNIST) and $1.91\times10^{-6}$ (Fashion); this validates numerical agreement, not byte identity of the original fitted object. For each archived endpoint $x_{\rm atk}$, a bounded-pixel least-squares problem finds $\widehat{\tilde x}_{\rm atk}\in[0,1]^{784}$ with
 $\norm{\widehat P(\widehat{\tilde x}_{\rm atk}-\widehat\mu)-x_{\rm atk}}_2<10^{-9}$.
-All six attacks have feasible realizations. The clean lift has residual $e_x=\norm{\widehat P(\widehat{\tilde x}_c-\widehat\mu)-x}_2$; Eq.~\eqref{eq:pixel-reconstruction-charge} charges it and $\norm{\widehat P}_{2\to2}$. Attack reprojection error $e_{\rm atk}$ increases the original margin upper bound by $c_{yj}\Kdev e_{\rm atk}$. Both displayed confirmations remain negative after that charge. The archived arrays reproduce feasibility, distances, residuals and interior points.
+All six attacks have feasible realizations. The clean lift has residual $e_x=\norm{\widehat P(\widehat{\tilde x}_c-\widehat\mu)-x}_2$; Eq.~\eqref{eq:pixel-reconstruction-charge} charges it and $\norm{\widehat P}_{2\to2}$. Attack reprojection error $e_{\rm atk}$ increases the original margin upper bound by $c_{yj}\Kdev e_{\rm atk}$. Both confirmed attacks remain negative after that charge. The archived arrays reproduce feasibility, distances and residuals. For the figure, each clean image is recovered from the public test set with the suite's seed-0 split and matches the archived PCA coordinates to within $3\times10^{-6}$. Each attack is lifted to the closest image in $[0,1]^{784}$ with the archived PCA coordinates by Dykstra's alternating projections. This procedure reproduces the two archived pixel distances to six decimals.
 
 \subsection{Hardware ISA and Runtime audit}
 The original submitted-circuit audit reports one parameterized ISA circuit with 20 parameters and depth 66 for each of the six Stage~1 and six Stage~2 jobs. In every circuit, each encoded coordinate occurs once in a local $R_z\!\bigl(\pi+\alpha\phi_i(x)\bigr)$ instruction (compiled parameter \texttt{x[i]}) before the entangling ansatz. The six-point validation job and the high-shot confirmation reuse the recovered Stage~1 ISA circuit object rather than retranspiling, so they execute the same four physical qubits and the same parameterized $R_z$ structure by construction.

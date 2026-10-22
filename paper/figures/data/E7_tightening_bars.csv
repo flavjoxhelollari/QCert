@@ -1,0 +1,17 @@
+task,form,mean,lo,hi
+fashion_p_c,general_perlogit,0.04029,0.03079,0.04978
+fashion_p_c,general_pairwise,0.04426,0.03306,0.05545
+fashion_p_c,pure_perlogit,0.08057,0.06158,0.09957
+fashion_p_c,pure_pairwise,0.08851,0.06612,0.11089
+fashion_sn_ab,general_perlogit,0.08316,0.07172,0.09459
+fashion_sn_ab,general_pairwise,0.09048,0.07659,0.10436
+fashion_sn_ab,pure_perlogit,0.16631,0.14344,0.18918
+fashion_sn_ab,pure_pairwise,0.18095,0.15318,0.20872
+mnist_358,general_perlogit,0.02414,0.01917,0.02911
+mnist_358,general_pairwise,0.04757,0.03974,0.05541
+mnist_358,pure_perlogit,0.04828,0.03833,0.05822
+mnist_358,pure_pairwise,0.09514,0.07947,0.11081
+mnist_3v8,general_perlogit,0.06612,0.05357,0.07867
+mnist_3v8,general_pairwise,0.07115,0.05666,0.08563
+mnist_3v8,pure_perlogit,0.13224,0.10714,0.15734
+mnist_3v8,pure_pairwise,0.14229,0.11331,0.17126
