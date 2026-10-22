@@ -182,8 +182,8 @@ def plot_bars(R, out):
     for i, t in enumerate(TASKS):
         ax.text(x[i] + 1.5 * w, best.loc[t, "hi"] + 0.004, f"{best.loc[t, 'mean'] / base[t]:.2f}$\\times$",
                 ha="center", va="bottom", fontsize=7)
-    wrap = lambda s: s.replace(" vs ", "\nvs ") if len(s) > 14 else s
-    ax.set_xticks(x, [wrap(TASK_LABELS[t]) for t in TASKS], fontsize=8)
+    short = {"fashion_p_c": "Fashion P/C", "fashion_sn_ab": "Fashion Sn/AB", "mnist_358": "MNIST {3,5,8}", "mnist_3v8": "MNIST 3v8"}
+    ax.set_xticks(x, [short[t] for t in TASKS], fontsize=8)
     ax.set_ylabel("Simulator cACR")
     ax.set_ylim(0, R.hi.max() * 1.15)
     ax.grid(axis="y", color="#e6e6e6", lw=0.6)

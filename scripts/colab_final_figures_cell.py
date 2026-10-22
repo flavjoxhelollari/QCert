@@ -86,8 +86,8 @@ for k, ((key, lab), c) in enumerate(zip(FORMULATIONS, BAR_COLORS)):
 for i, t in enumerate(TASKS):
     best, base = DATA["E7"][f"{t}|pure_pairwise"], DATA["E7"][f"{t}|general_perlogit"]
     ax.text(x[i] + 1.5 * w, best[2] + 0.004, f"{best[0] / base[0]:.2f}$\\times$", ha="center", va="bottom", fontsize=7)
-wrap = lambda s: s.replace(" vs ", "\nvs ") if len(s) > 14 else s
-ax.set_xticks(x, [wrap(TASK_LABELS[t]) for t in TASKS], fontsize=8)
+SHORT = {"fashion_p_c": "Fashion P/C", "fashion_sn_ab": "Fashion Sn/AB", "mnist_358": "MNIST {3,5,8}", "mnist_3v8": "MNIST 3v8"}
+ax.set_xticks(x, [SHORT[t] for t in TASKS], fontsize=8)
 ax.set_ylabel("Simulator cACR"); ax.set_ylim(0, 0.24); ax.grid(axis="y", color="#e6e6e6", lw=0.6)
 ax.legend(ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
 save(fig, "E7_tightening_bars")

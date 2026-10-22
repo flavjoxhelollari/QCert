@@ -161,7 +161,8 @@ best = R[R.form == "pure_pairwise"].set_index("task")
 for i, t in enumerate(T):
     ax.text(x[i] + 1.5 * w, best.loc[t, "hi"] + 0.004, f"{best.loc[t, 'mean'] / base[t]:.2f}$\\times$",
             ha="center", va="bottom", fontsize=7)
-ax.set_xticks(x, [wrap(TASK_LABELS.get(t, t)) for t in T], fontsize=8)
+SHORT = {"fashion_p_c": "Fashion P/C", "fashion_sn_ab": "Fashion Sn/AB", "mnist_358": "MNIST {3,5,8}", "mnist_3v8": "MNIST 3v8"}
+ax.set_xticks(x, [SHORT.get(t, t) for t in T], fontsize=8)
 ax.set_ylabel("Simulator cACR"); ax.set_ylim(0, R.hi.max() * 1.15); style(ax)
 ax.legend(ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
 save(fig, "E7_tightening_bars")
