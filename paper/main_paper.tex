@@ -1017,27 +1017,27 @@ We repeat Stage~1/2 on the same frozen models in two ways. On real hardware, we 
 
 \begin{table}[tbp]
 \centering
-\caption{Stage~1/2 protocol on three real IBM processors and on calibration-derived noise-model simulations of three IBM processors. All rows except Kingston use the same six models and 60 clean points per task. Kingston uses seed~0 only and 20 clean points per task, so its simulator ACR differs from the other rows and its retention is the better comparison. ACR is correctness-inclusive. Violations count in-radius online stress queries that changed label.}
+\caption{Stage~1/2 protocol on three real IBM processors and on calibration-derived noise-model simulations of three IBM processors. All rows except Kingston use the same six models and 60 clean points per task. Kingston uses seed~0 only and 20 clean points per task, so its simulator ACR differs from the other rows and its retention is the better comparison. ACR is correctness-inclusive, and retention is ACR$_{\rm online,gen}$/ACR$_{\rm sim}$. No in-radius online stress query changed label on any processor, neither on real devices (0/245) nor in simulation (0/314).}
 \label{tab:processor-noise-models}
 \small
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{llcccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
 \toprule
-Processor & Task & ACR$_{\rm sim}$ & ACR$_{\rm online,gen}$ & Retention & Violations \\
+Processor & Task & ACR$_{\rm sim}$ & ACR$_{\rm online,gen}$ & Retention \\
 \midrule
-Marrakesh (hardware) & MNIST & .1139 & .0352 & 30.9\% & 0/50 \\
-                     & Fashion & .1737 & .0629 & 36.2\% & 0/54 \\
-Fez (hardware)       & MNIST & .1139 & .0373 & 32.7\% & 0/52 \\
-                     & Fashion & .1737 & .0618 & 35.6\% & 0/54 \\
-Kingston (hardware, seed 0) & MNIST & .1355 & .0388 & 28.7\% & 0/17 \\
-                     & Fashion & .1687 & .0619 & 36.7\% & 0/18 \\
+Marrakesh (hardware) & MNIST & .1139 & .0352 & 30.9\% \\
+                     & Fashion & .1737 & .0629 & 36.2\% \\
+Fez (hardware)       & MNIST & .1139 & .0373 & 32.7\% \\
+                     & Fashion & .1737 & .0618 & 35.6\% \\
+Kingston (hardware, seed 0) & MNIST & .1355 & .0388 & 28.7\% \\
+                     & Fashion & .1687 & .0619 & 36.7\% \\
 \midrule
-Marrakesh (sim.)     & MNIST & .1139 & .0410 & 36.0\% & 0/53 \\
-                     & Fashion & .1737 & .0699 & 40.3\% & 0/54 \\
-Fez (sim.)           & MNIST & .1139 & .0373 & 32.7\% & 0/52 \\
-                     & Fashion & .1737 & .0652 & 37.6\% & 0/54 \\
-Torino (sim.)        & MNIST & .1139 & .0340 & 29.8\% & 0/47 \\
-                     & Fashion & .1737 & .0608 & 35.0\% & 0/54 \\
+Marrakesh (sim.)     & MNIST & .1139 & .0410 & 36.0\% \\
+                     & Fashion & .1737 & .0699 & 40.3\% \\
+Fez (sim.)           & MNIST & .1139 & .0373 & 32.7\% \\
+                     & Fashion & .1737 & .0652 & 37.6\% \\
+Torino (sim.)        & MNIST & .1139 & .0340 & 29.8\% \\
+                     & Fashion & .1737 & .0608 & 35.0\% \\
 \bottomrule
 \end{tabular}%
 \end{table}
