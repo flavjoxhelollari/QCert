@@ -1335,11 +1335,13 @@ not establish global minimum-distance optimality.
 \centering
 \includegraphics[width=0.99\textwidth]{figures/attack_strength_readable_summary.pdf}
 \caption{Complementary-attack evaluation on the frozen expected
-models. The top panel shows the fraction of paired successful searches achieving at
-least the indicated shortening relative to PGD, by seed and target.
-The bottom panel shows counterexamples found as the cumulative nominal
-gradient-evaluation budget increases, with search cap $1.2$.
-Counts repeat the same task inputs across models and targets.
+models. (a) Fraction of paired successful searches whose ensemble
+counterexample is at least the indicated percentage shorter than the PGD
+counterexample, pooled over three seeds. Solid lines use the ideal simulator
+and dashed lines the affine proxy; the dotted line marks the median gain.
+(b) Counterexamples found at each cumulative nominal gradient-evaluation
+budget, with search cap $1.2$. Counts repeat the same task inputs across
+models and targets.
 All distances are adversarial upper bounds; the affine proxy is not
 the physical device, and missing CUDA-Q export records preclude
 claiming complete independent verification.}
