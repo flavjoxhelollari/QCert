@@ -1,3 +1,5 @@
 backend,run_date,task,acc_online,acr_sim,acr_audit,acr_online_prod,acr_online_general,retention_general,stress_queries,stress_violations,stage1_jobs,stage2_jobs
 ibm_fez,2026-10-19,mnist_3v8,0.9667,0.11394,0.04722,0.07452,0.03726,0.3270,52,0,6,dbb6tv1gv2cc73e7sre0;dbb6tvfi0auc739327ng;dbb6tvni0auc739327o0
 ibm_fez,2026-10-19,fashion_sn_ab,0.9000,0.17367,0.09865,0.12350,0.06175,0.3556,54,0,6,dbb6tuhgv2cc73e7srcg;dbb6tus24mrc73bocal0;dbb6tv424mrc73bocam0
+ibm_kingston,2026-10-20,mnist_3v8,1.0000,0.13547,0.04555,0.07762,0.03881,0.2865,17,0,2,dbbci70c77vs73843e8g
+ibm_kingston,2026-10-20,fashion_sn_ab,0.8500,0.16870,0.08469,0.12377,0.06188,0.3668,18,0,2,dbbci6pgv2cc73e853g0
