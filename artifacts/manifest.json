@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "paper": {
+    "title": "Certified Robustness for Hybrid Quantum Models on Noisy Hardware",
+    "version": 46,
+    "pages": 43,
+    "filename": "Certified_Robustness_In_Hybrid_QML_Models-46.pdf",
+    "sha256": "1a0f5c7dafc49ebc267acf72629a7e0fd1b67465fde87fa2063450d2eeecb50b",
+    "status": "reference PDF supplied separately; upload pending"
+  },
+  "release_status": "incomplete",
+  "hardware": {
+    "clean_observations": 280,
+    "shots": 4096,
+    "delta": 0.05,
+    "checkpoints": 6,
+    "processors": [
+      "ibm_marrakesh",
+      "ibm_fez",
+      "ibm_kingston"
+    ]
+  },
+  "global_spectral_archive": {
+    "expected_checkpoints": 200,
+    "status": "not directly tracked in repository tree"
+  },
+  "table5": [
+    {
+      "processor": "marrakesh",
+      "task": "mnist_3v8",
+      "n": 60,
+      "global_vector": 0.0352,
+      "global_margin": 0.0417,
+      "local_vector": 0.098,
+      "local_margin": 0.1125
+    },
+    {
+      "processor": "marrakesh",
+      "task": "fashion_sn_ab",
+      "n": 60,
+      "global_vector": 0.0629,
+      "global_margin": 0.0711,
+      "local_vector": 0.215,
+      "local_margin": 0.2323
+    },
+    {
+      "processor": "fez",
+      "task": "mnist_3v8",
+      "n": 60,
+      "global_vector": 0.0373,
+      "global_margin": 0.0439,
+      "local_vector": 0.1016,
+      "local_margin": 0.116
+    },
+    {
+      "processor": "fez",
+      "task": "fashion_sn_ab",
+      "n": 60,
+      "global_vector": 0.0618,
+      "global_margin": 0.0698,
+      "local_vector": 0.212,
+      "local_margin": 0.2292
+    },
+    {
+      "processor": "kingston",
+      "task": "mnist_3v8",
+      "n": 20,
+      "global_vector": 0.0388,
+      "global_margin": 0.0437,
+      "local_vector": 0.1339,
+      "local_margin": 0.1486
+    },
+    {
+      "processor": "kingston",
+      "task": "fashion_sn_ab",
+      "n": 20,
+      "global_vector": 0.0619,
+      "global_margin": 0.0767,
+      "local_vector": 0.1738,
+      "local_margin": 0.2052
+    }
+  ]
+}
