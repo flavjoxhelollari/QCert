@@ -21,3 +21,8 @@ paper/*.out
 paper/*.bbl
 paper/*.blg
 paper/*.synctex.gz
+
+results/reproduced/
+.env
+.env.*
+!.env.example

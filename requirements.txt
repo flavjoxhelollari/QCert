@@ -13,3 +13,6 @@ matplotlib>=3.8
 torch>=2.2
 torchvision
 pytest>=7
+
+# Interval arithmetic for independent certificate verification
+mpmath>=1.3,<2

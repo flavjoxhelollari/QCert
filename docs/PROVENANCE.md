@@ -83,3 +83,10 @@ Per point, the two `certify.py` versions give identical radii for `sim`, `audit`
 * `qtcert/hardware.py` line 413: `tv.mode == m` resolved to the pandas `DataFrame.mode` method,
   so `HardwareRun.analyze()` always raised `KeyError: False` while drawing the per-task hardware
   figures. Changed to `tv["mode"] == m`. The CSV outputs written before that point are unaffected.
+
+
+## Manuscript v46 reconciliation
+
+The preceding sections describe the original transfer study and are retained as historical provenance. They are not a complete description of the current paper. Publication figure files and plotting scripts now exist in the repository, so the earlier figure-availability bullet is historical. Revision analyses under `scripts/revision/` include local and margin certification, matched prediction targets, adaptive sampling and independent interval verification. The new `qtcert.online` and `qtcert.verification` modules are separate from the original hashed files and do not alter their outputs.
+
+See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) and [the reference manifest](../artifacts/manifest.json) for current artifact status and release gates. The historical safe-ball distinction remains unresolved at the archive level; the existing runner is not represented as an exact rerun of the pre-audit package.

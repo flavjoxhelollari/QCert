@@ -21,6 +21,8 @@ jobs:
           pip install -e ".[quantum,test]"
       - name: Unit and equivalence tests
         run: pytest -q
+      - name: Public certificate API example (no QPU)
+        run: python examples/online_certificate.py
       - name: Paper claims from archived hardware results (no QPU)
         run: python scripts/verify_paper_claims.py
       - name: End-to-end smoke run (E0-E9 + analysis on sklearn digits)

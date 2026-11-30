@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the paper."
-title: "Transfer-Aware Certified Robustness for Hybrid Quantum-Classical Machine Learning"
+title: "Certified Robustness for Hybrid Quantum Models on Noisy Hardware"
 type: software
 version: 1.0.0
 authors:
