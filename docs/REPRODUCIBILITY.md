@@ -7,7 +7,7 @@ Reference: manuscript v46, 43 pages; [manifest](../artifacts/manifest.json). Thi
 | Table 2 / simulation sweeps | `python scripts/reproduce.py --target simulation` | Full new execution; legacy configuration differences in provenance |
 | Table 3 / four targets | `scripts/revision/qcert_rev.py:b1_four_targets` and revision notebook | Requires frozen models and calibration; not yet a standalone reproducible target |
 | Figure 6 / adaptive sampling | `qcert_rev.py:b2_adaptive_montecarlo` and revision notebook | Requires frozen models and calibration |
-| Table 5 / local and margin hardware radii | `--target local-certificates --archive-root PATH` | Requires missing clean rows and six checkpoints; compares rounded reference values |
+| Table 5 / local and margin hardware radii | `--target local-certificates --archive-root PATH` | Requires six frozen checkpoints; compares rounded reference values |
 | Table 6 / attack brackets | Legacy verifier plus `scripts/revision/verify_brackets.py` | Global archived claims available; local checks require A6 CSV and checkpoints |
 | Appendix B.11 | `--target numerical-verification --archive-root PATH` | Independent outward-rounded recomputation of Table 5; complete archive needed |
 | Table 12 / classical reference models | `scripts/revision/classical_baselines.py DATA_DIR` | Requires frozen preprocessing arrays |
@@ -34,7 +34,9 @@ The existing `requirements.txt` and `pyproject.toml` specify minimum classical v
 ## Release gates
 
 - Upload the exact v46 PDF and source with all referenced figures, or update the reference manifest to a newer agreed version.
-- Provide all 200 model checkpoints and the six hardware checkpoints, with hashes, and the full 280 clean observations; include ISA audit and simulation/revision records.
+- Provide all 200 model checkpoints and the six hardware checkpoints, with hashes, and verify the full 280 clean observations; include ISA audit and simulation/revision records.
 - Record and verify the local result tables, adaptive trials, matched targets, and all reference figures against an immutable archive.
 - Resolve the safe-ball historical configuration distinction documented in [PROVENANCE.md](PROVENANCE.md).
 - Run CI and the complete archive checks from a clean environment. Obtain author approval for license and public access before release.
+
+The authors' private [QTCERT_RESULTS archive](https://drive.google.com/drive/folders/16EhBlpgV6kqbMhyDbSRxtz0NYL5dmc4v) includes original checkpoint and hardware directories. Replace private Drive links with the immutable approved release archive before public release.
