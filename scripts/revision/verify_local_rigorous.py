@@ -12,8 +12,7 @@ Radii that fail are shrunk by bisection on the rigorous predicate; the deficit i
 import sys, json, math
 from fractions import Fraction as Fr
 import numpy as np, pandas as pd, torch
-import mpmath
-from mpmath import iv, mpf
+from mpmath import iv
 iv.prec = 120
 sys.path.insert(0, sys.argv[1])                       # repo root (qtcert)
 sys.path.insert(0, sys.argv[2])                       # folder with qcert_rev.py
@@ -26,12 +25,14 @@ Q, N, DELTA = 4, 4096, Fr(1, 20)
 def F(v):  # exact rational of a binary64
     return Fr(float(v))
 def ivF(fr):
-    return iv.mpf([mpf(fr.numerator) / fr.denominator, mpf(fr.numerator) / fr.denominator]) if False else iv.mpf(fr.numerator) / iv.mpf(fr.denominator)
-def mpf2fr(v):
-    man, exp = mpmath.mpf(v).man_exp
-    return Fr(int(man)) * (Fr(2) ** int(exp))
-def lo(x): return x if isinstance(x, Fr) else mpf2fr(x.a)
-def hi(x): return x if isinstance(x, Fr) else mpf2fr(x.b)
+    return iv.mpf(fr.numerator) / iv.mpf(fr.denominator)
+
+# Read interval endpoints without conversion through the 53-bit mp context.
+# The bracket verifier executes this same helper block.
+from qtcert.verification import lower as exact_lower, upper as exact_upper
+
+def lo(x): return x if isinstance(x, Fr) else exact_lower(x)
+def hi(x): return x if isinstance(x, Fr) else exact_upper(x)
 
 def spectral_upper(Mfr):
     """Exact rational t with ||M||_2 <= t."""

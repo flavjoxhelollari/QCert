@@ -32,13 +32,13 @@ class Paths:
         self.out = Path(out_root)
         self.out.mkdir(parents=True, exist_ok=True)
         self.ckpt = self.root / "checkpoints"
-        self.hw = self.root / "hardware"
+        self.hw = self.root / "hardware" if (self.root / "hardware").is_dir() else self.root
 
     def hardware_runs(self):
         """{name: folder} for every archived hardware run with stage-1 results."""
         runs = {}
         for d in sorted(self.hw.glob("*")):
-            if (d / "stage1_results").is_dir() and (d / "stage1_certificates.csv").exists():
+            if (d / "stage1_results").is_dir():
                 runs[d.name] = d
         return runs
 
@@ -50,7 +50,7 @@ class Paths:
 
 def load_model(paths: Paths, task: str, seed: int, q: int = 4, L: int = 2, alpha: float = 1.0):
     f = paths.ckpt / f"{task}__s{seed}__q{q}_L{L}__a{alpha:.4f}.pt"
-    blob = torch.load(f, map_location="cpu", weights_only=False)
+    blob = torch.load(f, map_location="cpu", weights_only=True)
     m = build_model(blob["config"]).double()
     m.load_state_dict(blob["state"])
     return m.eval()
@@ -67,8 +67,15 @@ def stage_points(run_dir: Path, stage: int, task: str, seed: int) -> pd.DataFram
 
 def run_models(run_dir: Path):
     """(task, seed) pairs that were executed in a hardware run."""
-    cert = pd.read_csv(run_dir / "stage1_certificates.csv")
-    return sorted({(t, int(s)) for t, s in zip(cert.task, cert.seed)})
+    summary = run_dir / "stage1_certificates.csv"
+    if summary.exists():
+        cert = pd.read_csv(summary)
+        return sorted({(t, int(s)) for t, s in zip(cert.task, cert.seed)})
+    pairs = set()
+    for f in (run_dir / "stage1_results").glob("*.csv"):
+        df = pd.read_csv(f, usecols=["task", "seed"])
+        pairs.update((t, int(s)) for t, s in zip(df.task, df.seed))
+    return sorted(pairs)
 
 
 # ----------------------------------------------------------------------------- A1 spectral norm

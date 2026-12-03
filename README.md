@@ -21,7 +21,7 @@ The manuscript evaluates four MNIST and Fashion-MNIST tasks, with experiments on
 | Kingston | MNIST 3/8 | 0.0388 | 0.1486 |
 | Kingston | Fashion Sn/AB | 0.0619 | 0.2052 |
 
-Reported in manuscript version 46, Table 5. Incorrect clean predictions count as zero. All values use the general pre-encoding state constant under the channel and sampling assumptions. These are improvements in the certificates, not changes in the models' robustness. The table is a reference to the manuscript; it is not evidence that all artifacts are present in this checkout.
+Reported in manuscript version 46, Table 5. Incorrect clean predictions count as zero. All values use the general pre-encoding state constant under the channel and sampling assumptions. These are improvements in the certificates, not changes in the models' robustness. The six frozen hardware models and all 280 clean observations are included. The full simulation archive remains separate.
 
 ## Quick start
 
@@ -56,18 +56,19 @@ The certificate is conditional on a valid device factorization and independent, 
 
 ```bash
 python scripts/reproduce.py --target hardware
-python scripts/reproduce.py --target artifact-check --archive-root /path/to/frozen_archive
-python scripts/reproduce.py --target local-certificates --archive-root /path/to/frozen_archive
+python scripts/reproduce.py --target artifact-check
+python scripts/revision/run_archived_audit.py
+python scripts/reproduce.py --target local-certificates
 python scripts/reproduce.py --target smoke
 ```
 
-The first command verifies the legacy archived claims without QPU access. The local certificate analysis needs the frozen checkpoints and all raw clean measurements; the artifact check lists missing inputs and exits nonzero. It does not retrain missing models. The full simulation suite requires the quantum/data extras and can be run with `--target simulation`. See [reproducibility](docs/REPRODUCIBILITY.md) for coverage and remaining gaps.
+The first command verifies the legacy archived claims without QPU access. The local analysis uses the included six frozen checkpoints and fourteen raw measurement files. The artifact check lists missing inputs and exits nonzero. The archived audit reruns A5/A6 with corrected interval endpoint conversion. It does not retrain missing models. The full simulation suite requires the quantum/data extras and can be run with `--target simulation`. See [reproducibility](docs/REPRODUCIBILITY.md) for coverage and remaining gaps.
 
 Live hardware submission is a separate workflow and requires explicit opt-in. See [hardware protocol](docs/HARDWARE.md).
 
 ## Manuscript and artifacts
 
-The target manuscript is **version 46 (43 pages)**. The [manifest](artifacts/manifest.json) identifies the exact supplied PDF. The PDFs and source already in [paper/](paper/) and [paper-downloads/](paper-downloads/) are historical snapshots, not the current version. The release is not complete until the current PDF/source and missing archives are added and checked.
+The target manuscript is **version 46 (43 pages)**. The [manifest](artifacts/manifest.json) identifies the exact supplied PDF. The PDFs and source already in [paper/](paper/) and [paper-downloads/](paper-downloads/) are historical snapshots, not the current version. A final manuscript snapshot and the remaining simulation archive must still be deposited before a complete public release.
 
 ## Repository
 
