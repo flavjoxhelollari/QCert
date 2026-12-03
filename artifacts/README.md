@@ -1,9 +1,17 @@
 # Artifact status
 
-[manifest.json](manifest.json) records the target manuscript identity and printed Table 5 reference values. The SHA-256 was computed from the supplied PDF. This is a reference manifest, not a complete checksum inventory or proof of reproduction.
+The six original hardware model checkpoints and the fourteen Stage 1 measurement files covering all 280 clean inputs are included under `results/`. The checkpoints were recovered from the original experiment archive, safely loaded, and checked against their Git blob hashes. The original simulation configuration is in `configs/original_suite.json`.
 
-The current Git tree contains older manuscript exports, archived Marrakesh summary/attack records and raw Fez/Kingston Stage 1 measurements. The six raw Marrakesh Stage 1 CSVs (120 clean observations) were recovered from the original private Drive archive, with file sizes and clean cohort counts checked before copying. Raw Stage 1 measurements for all 280 clean observations are now tracked. Frozen model checkpoints and full v46 reproduction outputs are not directly tracked. They may exist in separate archives. Locate and verify them before release; do not substitute retrained models.
+Run from the repository root:
 
-Use `python scripts/reproduce.py --target artifact-check --archive-root PATH` to check the six hardware model files and 14 Stage 1 input files. See [reproducibility](../docs/REPRODUCIBILITY.md) for the larger archive requirements.
+```bash
+sha256sum -c artifacts/HARDWARE_SHA256SUMS
+python scripts/reproduce.py --target artifact-check
+python scripts/revision/run_archived_audit.py
+```
 
-The authors' private [QTCERT_RESULTS archive](https://drive.google.com/drive/folders/16EhBlpgV6kqbMhyDbSRxtz0NYL5dmc4v) includes original checkpoint and hardware directories. Replace private Drive links with the immutable approved release archive before public release.
+The archived audit reconstructs the A5 and A6 analyses and checks the radii with the corrected outward-rounded verifier. It does not submit hardware jobs or train models.
+
+[manifest.json](manifest.json) distinguishes the hardware subset from the complete archive. The remaining 194 simulation checkpoints, preprocessing caches, full revision outputs and authoritative final paper/source/figures are not included in this update. The original 200-checkpoint folder was located; do not substitute retrained models or claim a complete reproduction of the entire paper from this checkout.
+
+The repository is private. Final release and software licensing require author approval. The manuscript manifest identifies the previously supplied v46 PDF, not a later draft.

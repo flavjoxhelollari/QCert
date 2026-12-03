@@ -18,11 +18,50 @@
       "ibm_marrakesh",
       "ibm_fez",
       "ibm_kingston"
-    ]
+    ],
+    "checkpoint_files": [
+      {
+        "path": "results/checkpoints/fashion_sn_ab__s0__q4_L2__a1.0000.pt",
+        "sha256": "4ac245c9318be4fc58a485f9a70fe63dfe838beb3d848d29470dae91997138b6",
+        "bytes": 4696,
+        "git_blob": "49a72566484b2673fca6f7048cae7bc50d7cb6ad"
+      },
+      {
+        "path": "results/checkpoints/fashion_sn_ab__s1__q4_L2__a1.0000.pt",
+        "sha256": "2315404677ebea65c74194251639a8a1af9cce17d669d7ca0395ce226c181cab",
+        "bytes": 4312,
+        "git_blob": "a9d015cf27049ec82037c9c9e75b1152d9e14850"
+      },
+      {
+        "path": "results/checkpoints/fashion_sn_ab__s2__q4_L2__a1.0000.pt",
+        "sha256": "17096f1da1f3a071d4c9463891a53ef57300bcc5aebe293a4195b1b26e50ac88",
+        "bytes": 4440,
+        "git_blob": "8a0611fc1314ecd4342af3915f9ffc84d5d14d71"
+      },
+      {
+        "path": "results/checkpoints/mnist_3v8__s0__q4_L2__a1.0000.pt",
+        "sha256": "b0d9b4a4b3bc1097b266f065705e4b24d78b52cec517a3af4ce4a7667bb6c6e8",
+        "bytes": 4716,
+        "git_blob": "eaa2a957888c626653fa5cf6d5d1c2f94eff55e7"
+      },
+      {
+        "path": "results/checkpoints/mnist_3v8__s1__q4_L2__a1.0000.pt",
+        "sha256": "4bca31353d5f6bcdd234528a4eb59ad54e884edf8c370c0bb44fb29e6efb4bd3",
+        "bytes": 4524,
+        "git_blob": "9cf13e51e6ffe07ae4be349c40fbc1346230dc92"
+      },
+      {
+        "path": "results/checkpoints/mnist_3v8__s2__q4_L2__a1.0000.pt",
+        "sha256": "f39334e2079a268c1f0e3710d1cb0d8172500595f3287231df014da2530e2edb",
+        "bytes": 4460,
+        "git_blob": "37fdf468e127275379a3ee47cdcedfa36bb83106"
+      }
+    ],
+    "checkpoint_status": "six original hardware checkpoints present; safe weights-only load checked"
   },
   "global_spectral_archive": {
     "expected_checkpoints": 200,
-    "status": "not directly tracked in repository tree"
+    "status": "200 checkpoint names located in original private archive; six hardware checkpoints included here, remaining 194 not yet deposited"
   },
   "table5": [
     {
@@ -79,5 +118,13 @@
       "local_vector": 0.1738,
       "local_margin": 0.2052
     }
-  ]
+  ],
+  "original_configuration": {
+    "path": "configs/original_suite.json",
+    "sha256": "724de042864572dfab9463a99ab8f8c7d549014dd56756e8c4e82ed9b3e70323"
+  },
+  "numerical_audit": {
+    "status": "original interval endpoint conversion fixed; complete archived audit is a CI step",
+    "author_report": "corrected verification rerun reportedly passed 1120 radii and four lower bounds; archived output identity not independently established by this statement"
+  }
 }

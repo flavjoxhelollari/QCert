@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """CPU-first reproduction entry point. Never submits a hardware job."""
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -34,7 +35,14 @@ def check(root):
     for p in missing:
         print(f"MISSING {p}")
     print(f"Hardware archive: {len(needed)-len(missing)}/{len(needed)} required files present")
-    return not missing
+    ok = not missing
+    manifest = json.loads((REPO/"artifacts/manifest.json").read_text())
+    for item in manifest["hardware"].get("checkpoint_files", []):
+        p = root/"checkpoints"/Path(item["path"]).name
+        if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() != item["sha256"]:
+            print(f"CHECKSUM MISMATCH {p}")
+            ok = False
+    return ok
 
 
 def local(root,output):

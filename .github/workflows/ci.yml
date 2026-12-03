@@ -29,3 +29,7 @@ jobs:
         env:
           MPLBACKEND: Agg
         run: python scripts/run_suite.py --root "$RUNNER_TEMP/smoke" --smoke --strict
+      - name: Archived hardware artifact checksums
+        run: sha256sum -c artifacts/HARDWARE_SHA256SUMS
+      - name: Corrected archived numerical audit (no QPU)
+        run: python scripts/revision/run_archived_audit.py --output "$RUNNER_TEMP/archived_audit"
